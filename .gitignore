@@ -14,11 +14,14 @@ build/
 .env.*
 !.env.example
 .streamlit/secrets.toml
+# ключ авторизации GigaChat (образец без ключа — API.example.json)
+API.json
 .vscode/
 .idea/
 
 # Local documents and experiment outputs
 data/private/
 uploads/
+evaluation/compliance/dataset/*.docx
 results/*
 !results/.gitkeep
