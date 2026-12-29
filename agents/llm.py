@@ -127,8 +127,33 @@ class ChatLLM:
         return parse_json_response(str(content))
 
 
+class SharedModelAdapter:
+    """Expose the common Groq/Ollama transport through ComplianceAgent's protocol."""
+
+    def __init__(self, model: Any) -> None:
+        self._model = model
+        self.provider = getattr(model, "provider", "shared")
+        self.model = getattr(model, "model", "test")
+        self.name = f"{self.provider}:{self.model}"
+
+    def complete_json(self, system: str, user: str) -> Any:
+        try:
+            return self._model.complete_json(system, user)
+        except Exception as exc:
+            # Do not expose credentials or raw provider responses in compliance traces.
+            raise LLMError(f"Ошибка вызова общей LLM: {type(exc).__name__}") from exc
+
+
 def build_llm(config: LLMConfig | None = None) -> LLMClient | None:
     """Создать клиент по конфигурации; ``None`` — режим без LLM."""
+    if config is None:
+        _load_dotenv()
+        if (os.getenv("LLM_PROVIDER") or "").strip().lower() in {"groq", "ollama"}:
+            from agents.content_agent.llm import get_model
+            try:
+                return SharedModelAdapter(get_model())
+            except Exception as exc:
+                raise LLMError(f"Не удалось настроить общую LLM: {type(exc).__name__}") from exc
     config = config if config is not None else load_llm_config()
     if config is None:
         return None

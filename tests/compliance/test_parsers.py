@@ -18,6 +18,15 @@ def test_docx_blocks_have_stable_ids_and_no_invented_pages(tmp_path):
     assert len({b.block_id for b in first.blocks}) == len(first.blocks)
 
 
+def test_docx_all_table_cells_are_retained_across_repeated_parsing(tmp_path):
+    path = build_report(tmp_path / "r.docx")
+    for _ in range(10):
+        doc = load_document(path, "report", "report")
+        assert [b.block_id for b in doc.blocks if b.kind == "table_cell"] == [
+            "t1r1c1", "t1r1c2", "t1r2c1", "t1r2c2",
+        ]
+
+
 def test_docx_headings_tables_images(tmp_path):
     doc = load_document(build_report(tmp_path / "r.docx"), "report", "report")
     headings = [b.text for b in doc.blocks if b.kind == "heading"]

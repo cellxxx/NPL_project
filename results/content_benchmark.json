@@ -1,0 +1,1241 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cases": [
+    "metrics_present",
+    "no_experiment",
+    "future_work",
+    "method_comparison",
+    "paraphrase",
+    "missing_evidence",
+    "multiple_requirements",
+    "distractor",
+    "numeric_threshold",
+    "ambiguous"
+  ],
+  "metrics": {
+    "single_shot": {
+      "violation_precision": 0.7142857142857143,
+      "violation_recall": 1.0,
+      "violation_f1": 0.8333333333333333,
+      "status_accuracy": 0.7272727272727273,
+      "requirement_coverage": 0.9090909090909091,
+      "evidence_accuracy": 0.8,
+      "unknown_accuracy": 0.0,
+      "extra_predictions": 0,
+      "gold_requirements": 11,
+      "tp": 5,
+      "fp": 2,
+      "fn": 0,
+      "mean_seconds": 1.93251723999565,
+      "failed_runs": 1,
+      "api_request_attempts": 12,
+      "runs_with_errors": 1
+    },
+    "content_agent": {
+      "violation_precision": 0.7142857142857143,
+      "violation_recall": 1.0,
+      "violation_f1": 0.8333333333333333,
+      "status_accuracy": 0.8181818181818182,
+      "requirement_coverage": 1.0,
+      "evidence_accuracy": 0.7272727272727273,
+      "unknown_accuracy": 0.0,
+      "extra_predictions": 0,
+      "gold_requirements": 11,
+      "tp": 5,
+      "fp": 2,
+      "fn": 0,
+      "mean_seconds": 16.595882330002496,
+      "failed_runs": 0,
+      "api_request_attempts": 48,
+      "runs_with_errors": 1
+    }
+  },
+  "runs": {
+    "single_shot": [
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Выполнить оценку модели по метрике F1",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Выполнить оценку модели по метрике F1."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "На тестовой выборке F1 модели составила 0,87."
+              }
+            ],
+            "explanation": "В отчёте в блоке b1 указано, что F1 модели на тестовой выборке составила 0,87, что подтверждает выполнение оценки модели по требуемой метрике.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 1.1848324000020511,
+            "status": "ok",
+            "detail": ""
+          }
+        ],
+        "duration_s": 1.1848289000045042,
+        "stop_reason": null
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Провести эксперимент на тестовой выборке.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Провести эксперимент на тестовой выборке."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Эксперимент на тестовой выборке не проводился из-за отсутствия данных."
+              }
+            ],
+            "explanation": "В отчёте указано, что эксперимент не проводился из‑за отсутствия данных, что явно противоречит требованию задания.",
+            "suggestion": "Обеспечить наличие тестовых данных и повторно выполнить эксперимент, либо предоставить обоснование невозможности получения данных и предложить альтернативный метод проверки.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 0.4586399999971036,
+            "status": "ok",
+            "detail": ""
+          }
+        ],
+        "duration_s": 0.4586385000147857,
+        "stop_reason": null
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Реализовать программный прототип.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Реализовать программный прототип."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Программный прототип пока не реализован; его разработка запланирована на следующий семестр."
+              }
+            ],
+            "explanation": "В отчёте (b1) указано, что программный прототип пока не реализован и его разработка запланирована на следующий семестр, что явно противоречит требованию задания.",
+            "suggestion": "Необходимо приступить к реализации программного прототипа в текущем семестре, предоставить рабочий код и демонстрацию его функций.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 0.5510657999839168,
+            "status": "ok",
+            "detail": ""
+          }
+        ],
+        "duration_s": 0.5510646999755409,
+        "stop_reason": null
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Сравнить не менее трёх методов.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Сравнить не менее трёх методов."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Сравнены два метода: логистическая регрессия и случайный лес. Другие методы не рассматривались."
+              }
+            ],
+            "explanation": "В отчёте сравниваются только два метода (логистическая регрессия и случайный лес), тогда как задание требует сравнения минимум трёх методов.",
+            "suggestion": "Добавить сравнение как минимум одного дополнительного метода (например, SVM, k‑ближайших соседей, градиентный бустинг и т.д.) и включить его в анализ.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 0.5126979000051506,
+            "status": "ok",
+            "detail": ""
+          }
+        ],
+        "duration_s": 0.5126966999960132,
+        "stop_reason": null
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Описать ограничение метода.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Описать ограничение метода."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Подход теряет точность при сильном дисбалансе классов; это его основной недостаток."
+              }
+            ],
+            "explanation": "В блоке b1 указано, что подход теряет точность при сильном дисбалансе классов, что является описанием ограничения метода.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 0.6154079000116326,
+            "status": "ok",
+            "detail": ""
+          }
+        ],
+        "duration_s": 0.6154065000009723,
+        "stop_reason": null
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Выполнить обзор литературы",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Выполнить обзор литературы."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Реализован модуль обработки входных данных."
+              }
+            ],
+            "explanation": "В отчёте указано лишь о реализации модуля обработки входных данных, что не соответствует требованию выполнить обзор литературы.",
+            "suggestion": "Подготовить и включить в отчёт раздел с обзором соответствующей литературы, описать основные источники, их результаты и связь с задачей проекта.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 0.5108100000070408,
+            "status": "ok",
+            "detail": ""
+          }
+        ],
+        "duration_s": 0.5108085999963805,
+        "stop_reason": null
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Сравнить два алгоритма.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Сравнить два алгоритма."
+            },
+            "applicable": null
+          },
+          {
+            "requirement_id": "content-002",
+            "text": "Оценить затраты времени выполнения.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s2",
+              "quote": "Оценить затраты времени выполнения."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Сравнили алгоритмы A и B: точность A равна 0,81, B — 0,89."
+              }
+            ],
+            "explanation": "В блоке b1 приведено сравнение алгоритмов A и B с указанием их точности (0,81 и 0,89), что соответствует требованию сравнения.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "content-002",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r2",
+                "quote": "Время выполнения не измерялось."
+              }
+            ],
+            "explanation": "В блоке b2 явно указано, что время выполнения не измерялось, поэтому требование оценки временных затрат не выполнено.",
+            "suggestion": "Измерить время выполнения обоих алгоритмов на типичных наборах данных и добавить полученные результаты в отчёт.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 0.7155503999965731,
+            "status": "ok",
+            "detail": ""
+          }
+        ],
+        "duration_s": 0.7155492999881972,
+        "stop_reason": null
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Провести оценку на независимой тестовой выборке.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Провести оценку на независимой тестовой выборке."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r2",
+                "quote": "Из-за нехватки данных все измерения проведены только на обучающей выборке, независимый тест не проводился."
+              }
+            ],
+            "explanation": "В разделе b2 отчёта указано, что из‑за нехватки данных все измерения проведены только на обучающей выборке, а независимый тест не проводился, что противоречит требованию задания.",
+            "suggestion": "Собрать или выделить отдельный независимый тестовый набор и выполнить оценку модели на нём; добавить результаты в отчёт.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 0.5176400000054855,
+            "status": "ok",
+            "detail": ""
+          }
+        ],
+        "duration_s": 0.5176386999955866,
+        "stop_reason": null
+      },
+      {
+        "agent": "content",
+        "status": "failed",
+        "requirements": [],
+        "findings": [],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 6.90519520000089,
+            "status": "error",
+            "detail": "LLM вернула некорректное требование: b1"
+          }
+        ],
+        "duration_s": 6.90519150000182,
+        "stop_reason": "LLM вернула некорректное требование: b1"
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Оценить устойчивость алгоритма к шуму",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Оценить устойчивость алгоритма к шуму."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Предложен способ добавления искусственного шума."
+              },
+              {
+                "doc_id": "report",
+                "block_id": "r2",
+                "quote": "Представлена точность на исходных данных."
+              }
+            ],
+            "explanation": "В отчёте описан только способ добавления искусственного шума (b1) и представлены результаты точности на исходных данных без шума (b2). Оценка устойчивости алгоритма к шуму, т.е. измерение точности/производительности при различных уровнях шума, отсутствует.",
+            "suggestion": "Добавить экспериментальное исследование: запустить алгоритм на данных с различными уровнями искусственного шума, построить графики зависимости точности от уровня шума и сделать выводы о устойчивости.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 7.35335039999336,
+            "status": "ok",
+            "detail": ""
+          }
+        ],
+        "duration_s": 7.3533489999827,
+        "stop_reason": null
+      }
+    ],
+    "content_agent": [
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Выполнить оценку модели по метрике F1.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Выполнить оценку модели по метрике F1."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "На тестовой выборке F1 модели составила 0,87."
+              }
+            ],
+            "explanation": "В разделе \"Результаты\" указано, что F1 модели на тестовой выборке составила 0,87, что подтверждает выполнение оценки модели по метрике F1.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 6.95987089999835,
+            "status": "ok",
+            "detail": "Найдено: 1"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 0.0002933999930974096,
+            "status": "ok",
+            "detail": "content-001: ['b1']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 6.960515200014925,
+            "status": "ok",
+            "detail": "content-001:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 6.930000381544232e-05,
+            "status": "ok",
+            "detail": "content-001: satisfied"
+          }
+        ],
+        "duration_s": 14.000528600008693,
+        "stop_reason": "Проверка завершена."
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Провести эксперимент на тестовой выборке.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Провести эксперимент на тестовой выборке."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Эксперимент на тестовой выборке не проводился из-за отсутствия данных."
+              }
+            ],
+            "explanation": "В наблюдении указано, что эксперимент на тестовой выборке не проводился, что противоречит требованию провести эксперимент.",
+            "suggestion": "Необходимо провести эксперимент на тестовой выборке и добавить результаты в раздел \"Результаты\".",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 6.675474799994845,
+            "status": "ok",
+            "detail": "Найдено: 1"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 0.00011669998639263213,
+            "status": "ok",
+            "detail": "content-001: ['b1']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 6.914441100001568,
+            "status": "ok",
+            "detail": "content-001:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 6.829999620094895e-05,
+            "status": "ok",
+            "detail": "content-001: violated"
+          }
+        ],
+        "duration_s": 13.608217300003162,
+        "stop_reason": "Проверка завершена."
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Реализовать программный прототип.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Реализовать программный прототип."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Программный прототип пока не реализован; его разработка запланирована на следующий семестр."
+              }
+            ],
+            "explanation": "В разделе Заключение указано, что программный прототип пока не реализован, а его разработка запланирована на следующий семестр, что явно противоречит требованию о реализации прототипа.",
+            "suggestion": "Необходимо разработать и внедрить программный прототип в текущем семестре, предоставить описание его функций и результаты тестирования.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 6.85656299997936,
+            "status": "ok",
+            "detail": "Найдено: 1"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 0.0001044000091496855,
+            "status": "ok",
+            "detail": "content-001: ['b1']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 7.062158900022041,
+            "status": "ok",
+            "detail": "content-001:read_section; content-001:submit"
+          },
+          {
+            "tool_name": "read_section",
+            "duration_s": 5.7699973694980145e-05,
+            "status": "ok",
+            "detail": "content-001: Заключение -> ['b1']; новые: []"
+          },
+          {
+            "tool_name": "reject_action",
+            "duration_s": 1.5999830793589354e-06,
+            "status": "error",
+            "detail": "Некорректный ID: content-001"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 7.169554899999639,
+            "status": "ok",
+            "detail": "content-001:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 8.6499989265576e-05,
+            "status": "ok",
+            "detail": "content-001: violated"
+          }
+        ],
+        "duration_s": 21.105933500017272,
+        "stop_reason": "Проверка завершена."
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Сравнить не менее трёх методов.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Сравнить не менее трёх методов."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Сравнены два метода: логистическая регрессия и случайный лес. Другие методы не рассматривались."
+              }
+            ],
+            "explanation": "В наблюдении указано, что сравниваются только два метода, тогда как требование требует сравнение минимум трёх методов.",
+            "suggestion": "Добавить сравнение еще как минимум одного метода в раздел Эксперимент.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 7.052416599995922,
+            "status": "ok",
+            "detail": "Найдено: 1"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 0.0001483999949414283,
+            "status": "ok",
+            "detail": "content-001: ['b1']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 6.854904000007082,
+            "status": "ok",
+            "detail": "content-001:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 6.289998418651521e-05,
+            "status": "ok",
+            "detail": "content-001: violated"
+          }
+        ],
+        "duration_s": 13.924190999998245,
+        "stop_reason": "Проверка завершена."
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Описать ограничение метода.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Описать ограничение метода."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Подход теряет точность при сильном дисбалансе классов; это его основной недостаток."
+              }
+            ],
+            "explanation": "В разделе Обсуждение найдено утверждение, что подход теряет точность при сильном дисбалансе классов, что соответствует требованию описать ограничение метода.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 6.756111900001997,
+            "status": "ok",
+            "detail": "Найдено: 1"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 7.020001066848636e-05,
+            "status": "ok",
+            "detail": "content-001: []"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 6.951346499990905,
+            "status": "ok",
+            "detail": "content-001:read_section"
+          },
+          {
+            "tool_name": "read_section",
+            "duration_s": 8.980001439340413e-05,
+            "status": "ok",
+            "detail": "content-001: Обсуждение -> ['b1']; новые: ['b1']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 6.860501200018916,
+            "status": "ok",
+            "detail": "content-001:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 5.699999746866524e-05,
+            "status": "ok",
+            "detail": "content-001: satisfied"
+          }
+        ],
+        "duration_s": 20.58392649999587,
+        "stop_reason": "Проверка завершена."
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Выполнить обзор литературы.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Выполнить обзор литературы."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Реализован модуль обработки входных данных."
+              }
+            ],
+            "explanation": "В предоставленном разделе \"Результаты\" содержится только описание реализованного модуля, а сведения об обзоре литературы отсутствуют.",
+            "suggestion": "Добавить отдельный раздел \"Обзор литературы\" с описанием изученных источников и их анализа.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 6.751199000020279,
+            "status": "ok",
+            "detail": "Найдено: 1"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 7.569999434053898e-05,
+            "status": "ok",
+            "detail": "content-001: []"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 6.951892999990378,
+            "status": "ok",
+            "detail": "content-001:read_section"
+          },
+          {
+            "tool_name": "read_section",
+            "duration_s": 5.040000542066991e-05,
+            "status": "ok",
+            "detail": "content-001: Результаты -> ['b1']; новые: ['b1']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 6.987854300008621,
+            "status": "ok",
+            "detail": "content-001:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 6.469999789260328e-05,
+            "status": "ok",
+            "detail": "content-001: violated"
+          }
+        ],
+        "duration_s": 20.708533500001067,
+        "stop_reason": "Проверка завершена."
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Сравнить два алгоритма.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Сравнить два алгоритма."
+            },
+            "applicable": null
+          },
+          {
+            "requirement_id": "content-002",
+            "text": "Оценить затраты времени выполнения.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s2",
+              "quote": "Оценить затраты времени выполнения."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Сравнили алгоритмы A и B: точность A равна 0,81, B — 0,89."
+              }
+            ],
+            "explanation": "В наблюдении [b1] из раздела Сравнение явно указано сравнение алгоритмов A и B с точными значениями точности.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "content-002",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r2",
+                "quote": "Время выполнения не измерялось."
+              }
+            ],
+            "explanation": "В наблюдении [b2] из раздела Ограничения указано, что время выполнения не измерялось, что противоречит требованию оценки затрат времени.",
+            "suggestion": "Измерить время выполнения обоих алгоритмов и добавить полученные данные в отчет.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 6.820748900005128,
+            "status": "ok",
+            "detail": "Найдено: 2"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 0.0004945000109728426,
+            "status": "ok",
+            "detail": "content-001: ['b1']"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 6.819999543949962e-05,
+            "status": "ok",
+            "detail": "content-002: ['b2']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 6.996574799995869,
+            "status": "ok",
+            "detail": "content-001:submit; content-002:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 6.44999963697046e-05,
+            "status": "ok",
+            "detail": "content-001: satisfied"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 2.370000584051013e-05,
+            "status": "ok",
+            "detail": "content-002: violated"
+          }
+        ],
+        "duration_s": 13.835962100012694,
+        "stop_reason": "Проверка завершена."
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Провести оценку на независимой тестовой выборке.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Провести оценку на независимой тестовой выборке."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Цель — оценка на независимой тестовой выборке."
+              },
+              {
+                "doc_id": "report",
+                "block_id": "r2",
+                "quote": "Из-за нехватки данных все измерения проведены только на обучающей выборке, независимый тест не проводился."
+              }
+            ],
+            "explanation": "Введение заявляет цель оценки на независимой тестовой выборке, но в разделе Эксперимент указано, что из‑за нехватки данных оценка проведена только на обучающей выборке, независимый тест не проводился.",
+            "suggestion": "Необходимо провести оценку модели на независимой тестовой выборке и добавить результаты в раздел Эксперимент.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 6.73467159998836,
+            "status": "ok",
+            "detail": "Найдено: 1"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 0.00013509998098015785,
+            "status": "ok",
+            "detail": "content-001: ['b1', 'b2']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 6.9351129999849945,
+            "status": "ok",
+            "detail": "content-001:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 7.189999450929463e-05,
+            "status": "ok",
+            "detail": "content-001: violated"
+          }
+        ],
+        "duration_s": 13.685204400011571,
+        "stop_reason": "Проверка завершена."
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Собрать не менее 100 наблюдений.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Собрать не менее 100 наблюдений."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r1",
+                "quote": "Итоговый набор содержит ровно 120 наблюдений."
+              }
+            ],
+            "explanation": "В разделе «Данные» указано, что итоговый набор содержит ровно 120 наблюдений, что превышает требуемый минимум 100.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 6.903238500002772,
+            "status": "ok",
+            "detail": "Найдено: 1"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 9.539999882690609e-05,
+            "status": "ok",
+            "detail": "content-001: ['b1']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 6.901304300001357,
+            "status": "ok",
+            "detail": "content-001:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 6.609997944906354e-05,
+            "status": "ok",
+            "detail": "content-001: satisfied"
+          }
+        ],
+        "duration_s": 13.821696299972245,
+        "stop_reason": "Проверка завершена."
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Оценить устойчивость алгоритма к шуму.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Оценить устойчивость алгоритма к шуму."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r2",
+                "quote": "Представлена точность на исходных данных."
+              }
+            ],
+            "explanation": "В разделе \"Результаты\" представлена только точность на исходных данных, без оценки влияния шума, поэтому требование об оценке устойчивости алгоритма к шуму не выполнено.",
+            "suggestion": "Добавить эксперимент с различными уровнями шума и проанализировать изменение точности.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 6.701081900013378,
+            "status": "ok",
+            "detail": "Найдено: 1"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 7.760000880807638e-05,
+            "status": "ok",
+            "detail": "content-001: []"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 7.035420000000158,
+            "status": "ok",
+            "detail": "content-001:read_section"
+          },
+          {
+            "tool_name": "read_section",
+            "duration_s": 4.949999856762588e-05,
+            "status": "ok",
+            "detail": "content-001: Результаты -> ['b2']; новые: ['b2']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 6.93013890000293,
+            "status": "ok",
+            "detail": "content-001:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 6.0699996538460255e-05,
+            "status": "ok",
+            "detail": "content-001: violated"
+          }
+        ],
+        "duration_s": 20.684630100004142,
+        "stop_reason": "Проверка завершена."
+      }
+    ]
+  }
+}

@@ -50,9 +50,9 @@ def _twips_to_mm(value: str | int | float) -> float:
 
 
 def _style_chain(style: Any) -> Iterator[Any]:
-    seen: set[int] = set()
-    while style is not None and id(style) not in seen:
-        seen.add(id(style))
+    seen: set[Any] = set()
+    while style is not None and style.element not in seen:
+        seen.add(style.element)
         yield style
         style = style.base_style
 
@@ -280,12 +280,12 @@ def parse_docx(path: Path, role: DocumentRole, doc_id: str) -> Document:
         else:
             table_no += 1
             first_cell_block: str | None = None
-            seen: set[int] = set()
+            seen: set[Any] = set()
             for r_idx, row in enumerate(item.rows, start=1):
                 for c_idx, cell in enumerate(row.cells, start=1):
-                    if id(cell._tc) in seen:
+                    if cell._tc in seen:
                         continue
-                    seen.add(id(cell._tc))
+                    seen.add(cell._tc)
                     cell_text = cell.text.strip()
                     if not cell_text:
                         continue

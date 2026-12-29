@@ -1,0 +1,9 @@
+{
+  "split": "test",
+  "scenarios": 8,
+  "repeats": 1,
+  "llm": "none",
+  "llm_provider": null,
+  "llm_model": null,
+  "dataset": "/workspace/scratch/d447dc2e6211/academic_check/evaluation/compliance/dataset"
+}

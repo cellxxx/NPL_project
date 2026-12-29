@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from agents.compliance_agent.graph import run_compliance
-from agents.llm import build_llm, load_llm_config
+from agents.llm import SharedModelAdapter, build_llm, load_llm_config
 from baselines.rule_based import run_rule_based
 from parsers.loader import load_document
 from schemas import AgentResult, AuditContext, Document
@@ -63,7 +63,7 @@ def main() -> None:
     scenarios = load_scenarios(dataset_dir, args.split)
 
     llm = None if args.no_llm else build_llm()
-    config = load_llm_config() if not args.no_llm else None
+    config = load_llm_config() if not args.no_llm and not isinstance(llm, SharedModelAdapter) else None
     llm_label = "none" if llm is None else getattr(llm, "name", "llm")
 
     methods: dict[str, Callable[[AuditContext, dict[str, Any]], AgentResult]] = {
@@ -124,8 +124,8 @@ def main() -> None:
                 "scenarios": len(scenarios),
                 "repeats": args.repeats,
                 "llm": llm_label,
-                "llm_provider": config.provider if config else None,
-                "llm_model": config.model if config else None,
+                "llm_provider": getattr(llm, "provider", config.provider if config else None),
+                "llm_model": getattr(llm, "model", config.model if config else None),
                 "dataset": str(dataset_dir),
             },
             ensure_ascii=False,

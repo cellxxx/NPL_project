@@ -1,0 +1,495 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "suite": "validation",
+  "cases": [
+    "validation_split_unknown",
+    "validation_resources_present",
+    "validation_threshold_violation",
+    "validation_license_unknown"
+  ],
+  "metrics": {
+    "single_shot": {
+      "violation_precision": 1.0,
+      "violation_recall": 1.0,
+      "violation_f1": 1.0,
+      "status_accuracy": 1.0,
+      "requirement_coverage": 1.0,
+      "evidence_accuracy": 1.0,
+      "unknown_accuracy": 1.0,
+      "extra_predictions": 0,
+      "gold_requirements": 4,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "mean_seconds": 2.368865749995166,
+      "failed_runs": 0,
+      "api_request_attempts": 5,
+      "rate_limit_hits": 1,
+      "mean_retry_wait_seconds": 1.500204849995498,
+      "mean_seconds_excluding_retry_wait": 0.8686608999996679,
+      "logical_llm_calls": 4,
+      "runs_with_errors": 0
+    },
+    "content_agent": {
+      "violation_precision": 1.0,
+      "violation_recall": 1.0,
+      "violation_f1": 1.0,
+      "status_accuracy": 1.0,
+      "requirement_coverage": 1.0,
+      "evidence_accuracy": 1.0,
+      "unknown_accuracy": 1.0,
+      "extra_predictions": 0,
+      "gold_requirements": 4,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "mean_seconds": 5.963998725004785,
+      "failed_runs": 0,
+      "api_request_attempts": 13,
+      "rate_limit_hits": 3,
+      "mean_retry_wait_seconds": 4.500491350001539,
+      "mean_seconds_excluding_retry_wait": 1.4635073750032461,
+      "logical_llm_calls": 10,
+      "runs_with_errors": 0
+    }
+  },
+  "runs": {
+    "single_shot": [
+      {
+        "agent": "content",
+        "status": "partial",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Описать способ формирования обучающей и контрольной выборок.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Описать способ формирования обучающей и контрольной выборок."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "unknown",
+            "evidence_refs": [],
+            "explanation": "В отчёте отсутствуют любые сведения о том, как формировались обучающая и контрольная выборки: ни описание процедуры разбиения, ни критерии отбора, ни пропорции не упомянуты.",
+            "suggestion": "Добавить раздел, в котором подробно описывается процесс формирования обучающей и контрольной выборок (например, случайное разбиение, стратификация, размеры выборок, используемые метрики).",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 1.0907273000048008,
+            "status": "ok",
+            "detail": ""
+          }
+        ],
+        "duration_s": 1.0907240999804344,
+        "stop_reason": null
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Указать объём оперативной памяти вычислительного стенда.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Указать объём оперативной памяти вычислительного стенда."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r3",
+                "quote": "Стенд: восемь вычислительных ядер, RAM 32 ГБ, Linux."
+              }
+            ],
+            "explanation": "В блоке отчёта b3 указано: \"Стенд: восемь вычислительных ядер, RAM 32 ГБ, Linux\", что явно подтверждает указание объёма оперативной памяти.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 0.5105898000183515,
+            "status": "ok",
+            "detail": ""
+          }
+        ],
+        "duration_s": 0.510587900003884,
+        "stop_reason": null
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Провести не менее пяти независимых запусков эксперимента.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Провести не менее пяти независимых запусков эксперимента."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r3",
+                "quote": "В действительности проведено только три независимых запуска; два оставшихся не завершили."
+              }
+            ],
+            "explanation": "В разделе отчёта (b3) указано, что фактически проведено только три независимых запуска, а два оставшихся не завершились, что явно меньше требуемых пяти запусков.",
+            "suggestion": "Завершить недостающие два запуска эксперимента и добавить их результаты в отчёт.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 0.8174459000001661,
+            "status": "ok",
+            "detail": ""
+          }
+        ],
+        "duration_s": 0.8174447999917902,
+        "stop_reason": null
+      },
+      {
+        "agent": "content",
+        "status": "partial",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Указать лицензию использованного открытого набора данных.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Указать лицензию использованного открытого набора данных."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "unknown",
+            "evidence_refs": [],
+            "explanation": "В отчёте присутствуют только сведения о загрузке набора данных, предобработке и использовании модели, но отсутствует информация о лицензии набора данных, поэтому невозможно подтвердить выполнение требования.",
+            "suggestion": "Добавить в отчёт раздел, где будет указана конкретная лицензия (например, CC‑BY‑4.0, ODC‑BY, MIT и т.п.) использованного открытого набора данных.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "single_shot",
+            "duration_s": 7.056707600015216,
+            "status": "ok",
+            "detail": ""
+          }
+        ],
+        "duration_s": 7.056706200004555,
+        "stop_reason": null
+      }
+    ],
+    "content_agent": [
+      {
+        "agent": "content",
+        "status": "partial",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Описать способ формирования обучающей и контрольной выборок.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Описать способ формирования обучающей и контрольной выборок."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "unknown",
+            "evidence_refs": [],
+            "explanation": "В предоставленном фрагменте b2 описывается только токенизация признаков, но нет информации о том, как формируются обучающая и контрольная выборки.",
+            "suggestion": "Добавить в раздел \"Метод\" подробное описание процедуры разбиения данных на обучающую и контрольную выборки (например, процентное соотношение, случайный или стратифицированный отбор).",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 0.3764281000185292,
+            "status": "ok",
+            "detail": "Найдено: 1"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 0.00041879998752847314,
+            "status": "ok",
+            "detail": "content-001: []"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 0.4052189000067301,
+            "status": "ok",
+            "detail": "content-001:read_section"
+          },
+          {
+            "tool_name": "read_section",
+            "duration_s": 8.550001075491309e-05,
+            "status": "ok",
+            "detail": "content-001: Метод -> ['b2']; новые: ['b2']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 0.4795557000034023,
+            "status": "ok",
+            "detail": "content-001:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 6.389999180100858e-05,
+            "status": "ok",
+            "detail": "content-001: unknown"
+          }
+        ],
+        "duration_s": 1.290307000017492,
+        "stop_reason": "Не все требования удалось подтвердить."
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Указать объём оперативной памяти вычислительного стенда.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Указать объём оперативной памяти вычислительного стенда."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r3",
+                "quote": "Стенд: восемь вычислительных ядер, RAM 32 ГБ, Linux."
+              }
+            ],
+            "explanation": "В разделе «Среда исполнения» указано, что стенд имеет RAM 32 ГБ, что явно подтверждает объём оперативной памяти.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 0.32200809998903424,
+            "status": "ok",
+            "detail": "Найдено: 1"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 0.00020139999105595052,
+            "status": "ok",
+            "detail": "content-001: ['b3']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 0.611803499981761,
+            "status": "ok",
+            "detail": "content-001:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 6.940000457689166e-05,
+            "status": "ok",
+            "detail": "content-001: satisfied"
+          }
+        ],
+        "duration_s": 0.9501956999883987,
+        "stop_reason": "Проверка завершена."
+      },
+      {
+        "agent": "content",
+        "status": "completed",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Провести не менее пяти независимых запусков эксперимента.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Провести не менее пяти независимых запусков эксперимента."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "r3",
+                "quote": "В действительности проведено только три независимых запуска; два оставшихся не завершили."
+              }
+            ],
+            "explanation": "В разделе \"Результаты\" (b3) указано, что проведено только три независимых запуска, а два остальных не завершились, что не удовлетворяет требованию минимум пяти запусков.",
+            "suggestion": "Необходимо выполнить недостающие независимые запуски эксперимента и добавить их результаты в отчет.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 0.2917658000078518,
+            "status": "ok",
+            "detail": "Найдено: 1"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 0.00018550001550465822,
+            "status": "ok",
+            "detail": "content-001: ['b3', 'b1', 'b4']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 0.39600949999294244,
+            "status": "ok",
+            "detail": "content-001:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 6.839999696239829e-05,
+            "status": "ok",
+            "detail": "content-001: violated"
+          }
+        ],
+        "duration_s": 0.7084928000112996,
+        "stop_reason": "Проверка завершена."
+      },
+      {
+        "agent": "content",
+        "status": "partial",
+        "requirements": [
+          {
+            "requirement_id": "content-001",
+            "text": "Указать лицензию использованного открытого набора данных.",
+            "category": "content",
+            "source_ref": {
+              "doc_id": "assignment",
+              "block_id": "s1",
+              "quote": "Указать лицензию использованного открытого набора данных."
+            },
+            "applicable": null
+          }
+        ],
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "unknown",
+            "evidence_refs": [],
+            "explanation": "В тексте нет упоминания конкретной лицензии набора данных, поэтому невозможно подтвердить выполнение требования.",
+            "suggestion": "Добавить в раздел «Данные» информацию о лицензии (например, CC‑BY‑4.0) используемого открытого набора.",
+            "expected": null,
+            "actual": null
+          }
+        ],
+        "trace": [
+          {
+            "tool_name": "extract_requirements",
+            "duration_s": 7.062896699993871,
+            "status": "ok",
+            "detail": "Найдено: 1"
+          },
+          {
+            "tool_name": "search",
+            "duration_s": 0.00019619998056441545,
+            "status": "ok",
+            "detail": "content-001: ['b1', 'b3']"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 6.9596403000177816,
+            "status": "ok",
+            "detail": "content-001:read_section"
+          },
+          {
+            "tool_name": "read_section",
+            "duration_s": 6.9500005338341e-05,
+            "status": "ok",
+            "detail": "content-001: Данные -> ['b1']; новые: []"
+          },
+          {
+            "tool_name": "choose_actions",
+            "duration_s": 6.865883299993584,
+            "status": "ok",
+            "detail": "content-001:submit"
+          },
+          {
+            "tool_name": "submit",
+            "duration_s": 4.740001168102026e-05,
+            "status": "ok",
+            "detail": "content-001: unknown"
+          }
+        ],
+        "duration_s": 20.90699940000195,
+        "stop_reason": "Не все требования удалось подтвердить."
+      }
+    ]
+  }
+}

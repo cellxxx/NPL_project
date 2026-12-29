@@ -1,8 +1,4 @@
-"""Интерфейс AcademicCheck: загрузка документов и запуск ComplianceAgent.
-
-Запуск: ``streamlit run streamlit_app.py``. Вызов общего оркестратора (оба агента) будет
-подключён после интеграции с ContentAgent; пока доступна проверка нормативного соответствия.
-"""
+"""AcademicCheck: совместная проверка содержания и оформления в Streamlit."""
 
 from __future__ import annotations
 
@@ -11,13 +7,12 @@ from pathlib import Path
 
 import streamlit as st
 
-from agents.compliance_agent.graph import run_compliance
-from agents.llm import LLMError, load_llm_config
+from orchestration.graph import run_audit
+from evaluation.multi_agent.cases import demo_case
 from parsers.loader import UnsupportedFormatError, load_document
 from parsers.pdf_parser import ScannedPdfError
 from schemas import AgentResult, AuditContext, Document
 
-CACHE_DIR = Path("results") / "cache"
 STATUS_LABELS = {
     "satisfied": "✅ соответствует",
     "violated": "❌ нарушено",
@@ -36,8 +31,10 @@ STOP_REASON_LABELS = {
 }
 
 
-def save_upload(uploaded, directory: Path) -> Path:
-    path = directory / Path(uploaded.name).name
+def save_upload(uploaded, directory: Path, role: str) -> Path:
+    folder = directory / role
+    folder.mkdir(exist_ok=True)
+    path = folder / Path(uploaded.name).name
     path.write_bytes(uploaded.getvalue())
     return path
 
@@ -48,14 +45,15 @@ def _doc_index(documents: list[Document]) -> dict[str, Document]:
 
 def render_result(result: AgentResult, documents: list[Document]) -> None:
     index = _doc_index(documents)
-    cols = st.columns(4)
+    cols = st.columns(3)
     cols[0].metric("Статус", RUN_STATUS_LABELS.get(result.status, result.status))
     cols[1].metric("Время, с", f"{result.duration_s:.2f}")
     cols[2].metric("Вызовов", len(result.trace))
-    cols[3].metric("Остановка", STOP_REASON_LABELS.get(result.stop_reason or "", result.stop_reason or "—"))
+    if result.stop_reason:
+        st.caption("Причина остановки: " + STOP_REASON_LABELS.get(result.stop_reason, result.stop_reason))
 
     if not result.findings:
-        st.warning("Замечаний нет: " + STOP_REASON_LABELS.get(result.stop_reason or "", "проверка не выполнена"))
+        st.warning("Нет результатов проверки: " + STOP_REASON_LABELS.get(result.stop_reason or "", result.stop_reason or "проверка не выполнена"))
 
     counts: dict[str, int] = {}
     for finding in result.findings:
@@ -110,66 +108,86 @@ def render_result(result: AgentResult, documents: list[Document]) -> None:
 def main() -> None:
     st.set_page_config(page_title="AcademicCheck", layout="wide")
     st.title("AcademicCheck")
-    st.caption("ComplianceAgent: проверка структуры и оформления отчёта по методическим указаниям")
+    st.caption("Проверка студенческих отчётов: содержательное и нормативное соответствие")
 
-    try:
-        llm_ready = load_llm_config() is not None
-    except LLMError as exc:
-        llm_ready = False
-        st.error(str(exc))
-    st.info(
-        "LLM подключена (извлечение требований через модель)."
-        if llm_ready
-        else "LLM не настроена (нет API.json / .env): требования извлекаются правилами (regex). "
-        "Образец настроек — API.example.json."
-    )
+    mode = st.radio("Источник документов", ["Демонстрационный пример", "Свои документы"], horizontal=True)
+    inputs = []
+    priority = None
+    if mode == "Свои документы":
+        left, right = st.columns(2)
+        report = left.file_uploader("Отчёт (DOCX)", type=["docx"])
+        assignment = left.file_uploader("Индивидуальное задание", type=["docx", "pdf", "txt"])
+        comments = left.file_uploader("Замечания руководителя (необязательно)", type=["docx", "pdf", "txt"])
+        guideline = right.file_uploader("Методические указания", type=["docx", "pdf", "txt"])
+        template = right.file_uploader("Шаблон с текстом требований (необязательно)", type=["docx", "pdf", "txt"])
+        inputs = [(report, "report", "report"), (assignment, "assignment", "assignment"),
+                  (guideline, "guideline", "guideline"), (comments, "comments", "comments"),
+                  (template, "guideline", "template")]
+        if template is not None:
+            selection = st.radio("Приоритет при конфликте источников",
+                                 ["не задан", "методичка выше шаблона", "шаблон выше методички"])
+            priority = {"методичка выше шаблона": ["guideline", "template"],
+                        "шаблон выше методички": ["template", "guideline"]}.get(selection)
+    else:
+        st.info("Синтетический отчёт НИР, индивидуальное задание и методичка. "
+                "В отчёте намеренно заложены ошибки содержания и оформления.")
+        with st.expander("Посмотреть документы демо"):
+            preview = demo_case().content_case.context
+            for doc in preview.documents:
+                st.markdown(f"**{doc.name}**")
+                st.text("\n".join(b.text for b in doc.blocks if b.text))
 
-    left, right = st.columns(2)
-    report_file = left.file_uploader("Отчёт (DOCX)", type=["docx"])
-    guideline_file = right.file_uploader("Методические указания (DOCX или текстовый PDF)", type=["docx", "pdf"])
-    template_file = right.file_uploader("Шаблон документа (необязательно)", type=["docx", "pdf"])
+    max_steps = st.slider("Лимит шагов на каждого агента", min_value=4, max_value=12, value=8)
+    use_llm = st.checkbox("Использовать LLM в ComplianceAgent", value=True,
+                          help="Если снять флажок, оформление проверяется по извлечённым regex-правилам. "
+                               "ContentAgent всегда использует модель.")
+    st.caption("Для ContentAgent нужен настроенный .env. Текст может отправляться внешнему LLM-провайдеру; "
+               "используйте обезличенные документы.")
 
-    priority_choice = "не задан"
-    if template_file is not None:
-        priority_choice = st.radio(
-            "Приоритет источников при конфликте требований",
-            ["не задан", "методичка выше шаблона", "шаблон выше методички"],
-            horizontal=True,
-        )
-    priority = {
-        "методичка выше шаблона": ["guideline", "template"],
-        "шаблон выше методички": ["template", "guideline"],
-    }.get(priority_choice)
+    if st.button("Проверить", type="primary"):
+        st.session_state.pop("audit", None)
+        if mode == "Свои документы":
+            if any(file is None for file, _, _ in inputs[:3]):
+                st.warning("Загрузите отчёт, индивидуальное задание и методические указания.")
+                return
+            with tempfile.TemporaryDirectory() as tmp:
+                try:
+                    documents = [load_document(save_upload(file, Path(tmp), doc_id), role, doc_id)
+                                 for file, role, doc_id in inputs if file is not None]
+                except (UnsupportedFormatError, ScannedPdfError, FileNotFoundError) as exc:
+                    st.error(str(exc))
+                    return
+                except Exception as exc:
+                    st.error(f"Не удалось прочитать документ: {type(exc).__name__}: {exc}")
+                    return
+            context = AuditContext(documents=documents, max_steps=max_steps)
+        else:
+            context = demo_case(max_steps).content_case.context
+        with st.spinner("ContentAgent и ComplianceAgent последовательно проверяют отчёт…"):
+            result = run_audit(context, use_compliance_llm=use_llm, priority=priority)
+        st.session_state["audit"] = (result, context.documents, mode)
 
-    max_steps = st.slider("Лимит шагов агента", min_value=4, max_value=12, value=8)
-    use_llm = st.checkbox("Использовать LLM, если настроена", value=True)
-
-    if not st.button("Проверить", type="primary"):
+    if "audit" not in st.session_state:
         return
-    if report_file is None or guideline_file is None:
-        st.warning("Загрузите отчёт и методические указания.")
+    result, documents, previous_mode = st.session_state["audit"]
+    if previous_mode != mode:
         return
-
-    with tempfile.TemporaryDirectory() as tmp:
-        directory = Path(tmp)
-        try:
-            documents = [
-                load_document(save_upload(report_file, directory), "report", "report"),
-                load_document(save_upload(guideline_file, directory), "guideline", "guideline"),
-            ]
-            if template_file is not None:
-                documents.append(load_document(save_upload(template_file, directory), "guideline", "template"))
-        except (UnsupportedFormatError, ScannedPdfError, FileNotFoundError) as exc:
-            st.error(str(exc))
-            return
-        except Exception as exc:  # повреждённый файл и т. п.
-            st.error(f"Не удалось прочитать документ: {type(exc).__name__}: {exc}")
-            return
-
-    context = AuditContext(documents=documents, max_steps=max_steps)
-    with st.spinner("Агент проверяет отчёт…"):
-        result = run_compliance(context, use_llm=use_llm, priority=priority, cache_dir=CACHE_DIR)
-    render_result(result, documents)
+    st.divider()
+    st.subheader("Результат проверки")
+    cols = st.columns(4)
+    cols[0].metric("Статус", RUN_STATUS_LABELS[result.status])
+    cols[1].metric("Общее время", f"{result.duration_s:.2f} с")
+    cols[2].metric("Нарушения", sum(f.status == "violated" for f in result.findings))
+    cols[3].metric("Не подтверждено", sum(f.status == "unknown" for f in result.findings))
+    content_tab, compliance_tab = st.tabs(["ContentAgent — содержание", "ComplianceAgent — оформление"])
+    with content_tab:
+        if result.content is not None:
+            render_result(result.content, documents)
+    with compliance_tab:
+        if result.compliance is not None:
+            render_result(result.compliance, documents)
+    st.download_button("Скачать результаты JSON", result.model_dump_json(indent=2),
+                       "academic_check_result.json", mime="application/json")
 
 
 main()
