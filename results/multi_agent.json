@@ -1,0 +1,3593 @@
+{
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "compliance_llm": false,
+  "cases": [
+    "mixed",
+    "all_correct",
+    "local_requirements"
+  ],
+  "metrics": {
+    "fixed_rules_plus_single_shot": {
+      "violation_precision": 1.0,
+      "violation_recall": 0.6666666666666666,
+      "violation_f1": 0.8,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "mean_seconds": 1.0105288000001262,
+      "failed_agents": 0,
+      "content": {
+        "violation_precision": 1.0,
+        "violation_recall": 1.0,
+        "violation_f1": 1.0,
+        "status_accuracy": 1.0,
+        "requirement_coverage": 1.0,
+        "evidence_accuracy": 1.0,
+        "unknown_accuracy": 1.0,
+        "extra_predictions": 0,
+        "gold_requirements": 6,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "mean_seconds": 1.0090882666700054,
+        "failed_runs": 0
+      },
+      "compliance": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "requirement_coverage": 0.8888888888888888,
+        "unknown_share": 0.0,
+        "status_accuracy": 0.8888888888888888,
+        "abstention_accuracy": null,
+        "evidence_accuracy": 1.0,
+        "n_tp": 1,
+        "n_fp": 0,
+        "n_fn": 1,
+        "n_applicable": 9,
+        "n_grounded": 8,
+        "n_unknown": 0,
+        "n_status_correct": 8,
+        "n_abstention_total": 0,
+        "n_abstention_correct": 0,
+        "n_evidence_total": 36,
+        "n_evidence_correct": 36
+      },
+      "api_attempts": 3,
+      "retry_wait_seconds": 0.0
+    },
+    "two_agents": {
+      "violation_precision": 1.0,
+      "violation_recall": 1.0,
+      "violation_f1": 1.0,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "mean_seconds": 1.0971403999913794,
+      "failed_agents": 0,
+      "content": {
+        "violation_precision": 1.0,
+        "violation_recall": 1.0,
+        "violation_f1": 1.0,
+        "status_accuracy": 0.6666666666666666,
+        "requirement_coverage": 1.0,
+        "evidence_accuracy": 1.0,
+        "unknown_accuracy": 1.0,
+        "extra_predictions": 0,
+        "gold_requirements": 6,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "mean_seconds": 1.0539999666798394,
+        "failed_runs": 0
+      },
+      "compliance": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "requirement_coverage": 1.0,
+        "unknown_share": 0.0,
+        "status_accuracy": 1.0,
+        "abstention_accuracy": null,
+        "evidence_accuracy": 1.0,
+        "n_tp": 2,
+        "n_fp": 0,
+        "n_fn": 0,
+        "n_applicable": 9,
+        "n_grounded": 9,
+        "n_unknown": 0,
+        "n_status_correct": 9,
+        "n_abstention_total": 0,
+        "n_abstention_correct": 0,
+        "n_evidence_total": 9,
+        "n_evidence_correct": 9
+      },
+      "api_attempts": 6,
+      "retry_wait_seconds": 0.0
+    }
+  },
+  "runs": {
+    "fixed_rules_plus_single_shot": [
+      {
+        "status": "completed",
+        "content": {
+          "agent": "content",
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "content-001",
+              "text": "Оценить качество модели по метрике F1.",
+              "category": "content",
+              "source_ref": {
+                "doc_id": "assignment",
+                "block_id": "l1",
+                "quote": "Оценить качество модели по метрике F1."
+              },
+              "applicable": null
+            },
+            {
+              "requirement_id": "content-002",
+              "text": "Измерить время выполнения алгоритма.",
+              "category": "content",
+              "source_ref": {
+                "doc_id": "assignment",
+                "block_id": "l2",
+                "quote": "Измерить время выполнения алгоритма."
+              },
+              "applicable": null
+            }
+          ],
+          "findings": [
+            {
+              "requirement_id": "content-001",
+              "agent": "content",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p5",
+                  "quote": "Качество модели оценено по метрике F1: 0,87."
+                }
+              ],
+              "explanation": "В блоке b5 указано, что качество модели оценено по метрике F1: 0,87, что явно подтверждает выполнение требования.",
+              "suggestion": null,
+              "expected": null,
+              "actual": null
+            },
+            {
+              "requirement_id": "content-002",
+              "agent": "content",
+              "status": "violated",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p6",
+                  "quote": "Время выполнения алгоритма не измерялось."
+                }
+              ],
+              "explanation": "В блоке b6 явно сказано, что время выполнения алгоритма не измерялось, что противоречит требованию измерить его.",
+              "suggestion": "Необходимо провести измерения времени выполнения алгоритма и добавить полученные результаты в отчет.",
+              "expected": null,
+              "actual": null
+            }
+          ],
+          "trace": [
+            {
+              "tool_name": "single_shot",
+              "duration_s": 1.4837032000068575,
+              "status": "ok",
+              "detail": ""
+            }
+          ],
+          "duration_s": 1.4837009999901056,
+          "stop_reason": null
+        },
+        "compliance": {
+          "agent": "compliance",
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "cmp.font_name.times_new_roman",
+              "text": "Шрифт: Times New Roman",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-1",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.font_size.14",
+              "text": "Размер шрифта, пт: 14",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-2",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.line_spacing.1.5",
+              "text": "Межстрочный интервал: 1.5",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-3",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.first_line_indent.12.5",
+              "text": "Абзацный отступ, мм: 12.5",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-4",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.alignment.justify",
+              "text": "Выравнивание текста: по ширине",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-5",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.margin_left.30",
+              "text": "Левое поле, мм: 30",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-6",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.margin_right.ge10",
+              "text": "Правое поле, мм: не менее 10",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-7",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.margin_top.ge20",
+              "text": "Верхнее поле, мм: не менее 20",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-8",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.margin_bottom.ge20",
+              "text": "Нижнее поле, мм: не менее 20",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-9",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.required_section.введение",
+              "text": "Раздел «введение» обязателен",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-10",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.required_section.заключение",
+              "text": "Раздел «заключение» обязателен",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-11",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.required_section.список_использованных_источников",
+              "text": "Раздел «список использованных источников» обязателен",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-12",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.table_caption",
+              "text": "Подписи к таблицам",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-13",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.figure_caption",
+              "text": "Подписи к рисункам",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-14",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.table_reference",
+              "text": "Ссылки на таблицы в тексте",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-15",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.figure_reference",
+              "text": "Ссылки на рисунки в тексте",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-16",
+                "quote": null
+              },
+              "applicable": true
+            }
+          ],
+          "findings": [
+            {
+              "requirement_id": "cmp.required_section.введение",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                }
+              ],
+              "explanation": "Раздел «введение» найден: «Введение».",
+              "suggestion": null,
+              "expected": "раздел «введение»",
+              "actual": "найден (p2)"
+            },
+            {
+              "requirement_id": "cmp.required_section.заключение",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p7",
+                  "quote": "Заключение"
+                }
+              ],
+              "explanation": "Раздел «заключение» найден: «Заключение».",
+              "suggestion": null,
+              "expected": "раздел «заключение»",
+              "actual": "найден (p7)"
+            },
+            {
+              "requirement_id": "cmp.required_section.список_использованных_источников",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p9",
+                  "quote": "Список использованных источников"
+                }
+              ],
+              "explanation": "Раздел «список использованных источников» найден: «Список использованных источников».",
+              "suggestion": null,
+              "expected": "раздел «список использованных источников»",
+              "actual": "найден (p9)"
+            },
+            {
+              "requirement_id": "cmp.font_name.times_new_roman",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": "Отчёт по научно-исследовательской работе (НИР)"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Шрифт: соответствует требованию (Times New Roman) в 10 из 10 блоков.",
+              "suggestion": null,
+              "expected": "Times New Roman",
+              "actual": "Times New Roman"
+            },
+            {
+              "requirement_id": "cmp.font_size.14",
+              "agent": "compliance",
+              "status": "violated",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": "Отчёт по научно-исследовательской работе (НИР)"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p4",
+                  "quote": "Основная часть"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p5",
+                  "quote": "Качество модели оценено по метрике F1: 0,87."
+                }
+              ],
+              "explanation": "Размер шрифта, пт: требуется 14, фактически 12 — нарушение в 10 из 10 блоков (p1, p2, p3, p4, p5…).",
+              "suggestion": "Приведите параметр «Размер шрифта, пт» к значению 14.",
+              "expected": "14",
+              "actual": "12"
+            },
+            {
+              "requirement_id": "cmp.line_spacing.1.5",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Межстрочный интервал: соответствует требованию (1.5) в 1 из 1 блоков.",
+              "suggestion": null,
+              "expected": 1.5,
+              "actual": "1.5"
+            },
+            {
+              "requirement_id": "cmp.first_line_indent.12.5",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Абзацный отступ, мм: соответствует требованию (12.5) в 1 из 1 блоков.",
+              "suggestion": null,
+              "expected": 12.5,
+              "actual": "12.5"
+            },
+            {
+              "requirement_id": "cmp.alignment.justify",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Выравнивание текста: соответствует требованию (justify) в 1 из 1 блоков.",
+              "suggestion": null,
+              "expected": "justify",
+              "actual": "justify"
+            },
+            {
+              "requirement_id": "cmp.margin_left.30",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": null
+                }
+              ],
+              "explanation": "Левое поле, мм: соответствует требованию (30) во всех секциях.",
+              "suggestion": null,
+              "expected": 30.0,
+              "actual": 30.0
+            },
+            {
+              "requirement_id": "cmp.margin_right.ge10",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": null
+                }
+              ],
+              "explanation": "Правое поле, мм: соответствует требованию (не менее 10) во всех секциях.",
+              "suggestion": null,
+              "expected": 10.0,
+              "actual": 14.99
+            },
+            {
+              "requirement_id": "cmp.margin_top.ge20",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": null
+                }
+              ],
+              "explanation": "Верхнее поле, мм: соответствует требованию (не менее 20) во всех секциях.",
+              "suggestion": null,
+              "expected": 20.0,
+              "actual": 20.0
+            },
+            {
+              "requirement_id": "cmp.margin_bottom.ge20",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": null
+                }
+              ],
+              "explanation": "Нижнее поле, мм: соответствует требованию (не менее 20) во всех секциях.",
+              "suggestion": null,
+              "expected": 20.0,
+              "actual": 20.0
+            },
+            {
+              "requirement_id": "cmp.table_caption",
+              "agent": "compliance",
+              "status": "not_applicable",
+              "evidence_refs": [],
+              "explanation": "В отчёте нет таблиц.",
+              "suggestion": null,
+              "expected": true,
+              "actual": null
+            },
+            {
+              "requirement_id": "cmp.figure_caption",
+              "agent": "compliance",
+              "status": "not_applicable",
+              "evidence_refs": [],
+              "explanation": "В отчёте нет рисунков.",
+              "suggestion": null,
+              "expected": true,
+              "actual": null
+            },
+            {
+              "requirement_id": "cmp.table_reference",
+              "agent": "compliance",
+              "status": "not_applicable",
+              "evidence_refs": [],
+              "explanation": "В отчёте нет таблиц.",
+              "suggestion": null,
+              "expected": true,
+              "actual": null
+            },
+            {
+              "requirement_id": "cmp.figure_reference",
+              "agent": "compliance",
+              "status": "not_applicable",
+              "evidence_refs": [],
+              "explanation": "В отчёте нет рисунков.",
+              "suggestion": null,
+              "expected": true,
+              "actual": null
+            }
+          ],
+          "trace": [
+            {
+              "tool_name": "check_document_structure",
+              "duration_s": 0.0002837000065483153,
+              "status": "ok",
+              "detail": "правил=3"
+            },
+            {
+              "tool_name": "check_formatting",
+              "duration_s": 0.0004419999895617366,
+              "status": "ok",
+              "detail": "правил=9"
+            },
+            {
+              "tool_name": "check_document_elements",
+              "duration_s": 5.599998985417187e-05,
+              "status": "ok",
+              "detail": "правил=4"
+            }
+          ],
+          "duration_s": 0.002307899994775653,
+          "stop_reason": "completed"
+        },
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p5",
+                "quote": "Качество модели оценено по метрике F1: 0,87."
+              }
+            ],
+            "explanation": "В блоке b5 указано, что качество модели оценено по метрике F1: 0,87, что явно подтверждает выполнение требования.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "content-002",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p6",
+                "quote": "Время выполнения алгоритма не измерялось."
+              }
+            ],
+            "explanation": "В блоке b6 явно сказано, что время выполнения алгоритма не измерялось, что противоречит требованию измерить его.",
+            "suggestion": "Необходимо провести измерения времени выполнения алгоритма и добавить полученные результаты в отчет.",
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.required_section.введение",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              }
+            ],
+            "explanation": "Раздел «введение» найден: «Введение».",
+            "suggestion": null,
+            "expected": "раздел «введение»",
+            "actual": "найден (p2)"
+          },
+          {
+            "requirement_id": "cmp.required_section.заключение",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p7",
+                "quote": "Заключение"
+              }
+            ],
+            "explanation": "Раздел «заключение» найден: «Заключение».",
+            "suggestion": null,
+            "expected": "раздел «заключение»",
+            "actual": "найден (p7)"
+          },
+          {
+            "requirement_id": "cmp.required_section.список_использованных_источников",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p9",
+                "quote": "Список использованных источников"
+              }
+            ],
+            "explanation": "Раздел «список использованных источников» найден: «Список использованных источников».",
+            "suggestion": null,
+            "expected": "раздел «список использованных источников»",
+            "actual": "найден (p9)"
+          },
+          {
+            "requirement_id": "cmp.font_name.times_new_roman",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": "Отчёт по научно-исследовательской работе (НИР)"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Шрифт: соответствует требованию (Times New Roman) в 10 из 10 блоков.",
+            "suggestion": null,
+            "expected": "Times New Roman",
+            "actual": "Times New Roman"
+          },
+          {
+            "requirement_id": "cmp.font_size.14",
+            "agent": "compliance",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": "Отчёт по научно-исследовательской работе (НИР)"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p4",
+                "quote": "Основная часть"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p5",
+                "quote": "Качество модели оценено по метрике F1: 0,87."
+              }
+            ],
+            "explanation": "Размер шрифта, пт: требуется 14, фактически 12 — нарушение в 10 из 10 блоков (p1, p2, p3, p4, p5…).",
+            "suggestion": "Приведите параметр «Размер шрифта, пт» к значению 14.",
+            "expected": "14",
+            "actual": "12"
+          },
+          {
+            "requirement_id": "cmp.line_spacing.1.5",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Межстрочный интервал: соответствует требованию (1.5) в 1 из 1 блоков.",
+            "suggestion": null,
+            "expected": 1.5,
+            "actual": "1.5"
+          },
+          {
+            "requirement_id": "cmp.first_line_indent.12.5",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Абзацный отступ, мм: соответствует требованию (12.5) в 1 из 1 блоков.",
+            "suggestion": null,
+            "expected": 12.5,
+            "actual": "12.5"
+          },
+          {
+            "requirement_id": "cmp.alignment.justify",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Выравнивание текста: соответствует требованию (justify) в 1 из 1 блоков.",
+            "suggestion": null,
+            "expected": "justify",
+            "actual": "justify"
+          },
+          {
+            "requirement_id": "cmp.margin_left.30",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": null
+              }
+            ],
+            "explanation": "Левое поле, мм: соответствует требованию (30) во всех секциях.",
+            "suggestion": null,
+            "expected": 30.0,
+            "actual": 30.0
+          },
+          {
+            "requirement_id": "cmp.margin_right.ge10",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": null
+              }
+            ],
+            "explanation": "Правое поле, мм: соответствует требованию (не менее 10) во всех секциях.",
+            "suggestion": null,
+            "expected": 10.0,
+            "actual": 14.99
+          },
+          {
+            "requirement_id": "cmp.margin_top.ge20",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": null
+              }
+            ],
+            "explanation": "Верхнее поле, мм: соответствует требованию (не менее 20) во всех секциях.",
+            "suggestion": null,
+            "expected": 20.0,
+            "actual": 20.0
+          },
+          {
+            "requirement_id": "cmp.margin_bottom.ge20",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": null
+              }
+            ],
+            "explanation": "Нижнее поле, мм: соответствует требованию (не менее 20) во всех секциях.",
+            "suggestion": null,
+            "expected": 20.0,
+            "actual": 20.0
+          },
+          {
+            "requirement_id": "cmp.table_caption",
+            "agent": "compliance",
+            "status": "not_applicable",
+            "evidence_refs": [],
+            "explanation": "В отчёте нет таблиц.",
+            "suggestion": null,
+            "expected": true,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.figure_caption",
+            "agent": "compliance",
+            "status": "not_applicable",
+            "evidence_refs": [],
+            "explanation": "В отчёте нет рисунков.",
+            "suggestion": null,
+            "expected": true,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.table_reference",
+            "agent": "compliance",
+            "status": "not_applicable",
+            "evidence_refs": [],
+            "explanation": "В отчёте нет таблиц.",
+            "suggestion": null,
+            "expected": true,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.figure_reference",
+            "agent": "compliance",
+            "status": "not_applicable",
+            "evidence_refs": [],
+            "explanation": "В отчёте нет рисунков.",
+            "suggestion": null,
+            "expected": true,
+            "actual": null
+          }
+        ],
+        "duration_s": 1.486064600001555
+      },
+      {
+        "status": "completed",
+        "content": {
+          "agent": "content",
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "content-001",
+              "text": "Оценить качество модели по метрике F1.",
+              "category": "content",
+              "source_ref": {
+                "doc_id": "assignment",
+                "block_id": "l1",
+                "quote": "Оценить качество модели по метрике F1."
+              },
+              "applicable": null
+            },
+            {
+              "requirement_id": "content-002",
+              "text": "Измерить время выполнения алгоритма.",
+              "category": "content",
+              "source_ref": {
+                "doc_id": "assignment",
+                "block_id": "l2",
+                "quote": "Измерить время выполнения алгоритма."
+              },
+              "applicable": null
+            }
+          ],
+          "findings": [
+            {
+              "requirement_id": "content-001",
+              "agent": "content",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p5",
+                  "quote": "Качество модели оценено по метрике F1: 0,87."
+                }
+              ],
+              "explanation": "В блоке b5 указано, что качество модели оценено по метрике F1: 0,87, что подтверждает выполнение требования.",
+              "suggestion": null,
+              "expected": null,
+              "actual": null
+            },
+            {
+              "requirement_id": "content-002",
+              "agent": "content",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p6",
+                  "quote": "Измерено время выполнения алгоритма: 1,2 секунды."
+                }
+              ],
+              "explanation": "В блоке b6 указано измеренное время выполнения алгоритма: 1,2 секунды, что явно подтверждает выполнение требования.",
+              "suggestion": null,
+              "expected": null,
+              "actual": null
+            }
+          ],
+          "trace": [
+            {
+              "tool_name": "single_shot",
+              "duration_s": 0.689383299992187,
+              "status": "ok",
+              "detail": ""
+            }
+          ],
+          "duration_s": 0.6893810000037774,
+          "stop_reason": null
+        },
+        "compliance": {
+          "agent": "compliance",
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "cmp.font_name.times_new_roman",
+              "text": "Шрифт: Times New Roman",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-1",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.font_size.14",
+              "text": "Размер шрифта, пт: 14",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-2",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.line_spacing.1.5",
+              "text": "Межстрочный интервал: 1.5",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-3",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.first_line_indent.12.5",
+              "text": "Абзацный отступ, мм: 12.5",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-4",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.alignment.justify",
+              "text": "Выравнивание текста: по ширине",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-5",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.margin_left.30",
+              "text": "Левое поле, мм: 30",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-6",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.margin_right.ge10",
+              "text": "Правое поле, мм: не менее 10",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-7",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.margin_top.ge20",
+              "text": "Верхнее поле, мм: не менее 20",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-8",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.margin_bottom.ge20",
+              "text": "Нижнее поле, мм: не менее 20",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-9",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.required_section.введение",
+              "text": "Раздел «введение» обязателен",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-10",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.required_section.заключение",
+              "text": "Раздел «заключение» обязателен",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-11",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.required_section.список_использованных_источников",
+              "text": "Раздел «список использованных источников» обязателен",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-12",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.table_caption",
+              "text": "Подписи к таблицам",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-13",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.figure_caption",
+              "text": "Подписи к рисункам",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-14",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.table_reference",
+              "text": "Ссылки на таблицы в тексте",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-15",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.figure_reference",
+              "text": "Ссылки на рисунки в тексте",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-16",
+                "quote": null
+              },
+              "applicable": true
+            }
+          ],
+          "findings": [
+            {
+              "requirement_id": "cmp.required_section.введение",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                }
+              ],
+              "explanation": "Раздел «введение» найден: «Введение».",
+              "suggestion": null,
+              "expected": "раздел «введение»",
+              "actual": "найден (p2)"
+            },
+            {
+              "requirement_id": "cmp.required_section.заключение",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p7",
+                  "quote": "Заключение"
+                }
+              ],
+              "explanation": "Раздел «заключение» найден: «Заключение».",
+              "suggestion": null,
+              "expected": "раздел «заключение»",
+              "actual": "найден (p7)"
+            },
+            {
+              "requirement_id": "cmp.required_section.список_использованных_источников",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p9",
+                  "quote": "Список использованных источников"
+                }
+              ],
+              "explanation": "Раздел «список использованных источников» найден: «Список использованных источников».",
+              "suggestion": null,
+              "expected": "раздел «список использованных источников»",
+              "actual": "найден (p9)"
+            },
+            {
+              "requirement_id": "cmp.font_name.times_new_roman",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": "Отчёт по научно-исследовательской работе (НИР)"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Шрифт: соответствует требованию (Times New Roman) в 10 из 10 блоков.",
+              "suggestion": null,
+              "expected": "Times New Roman",
+              "actual": "Times New Roman"
+            },
+            {
+              "requirement_id": "cmp.font_size.14",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": "Отчёт по научно-исследовательской работе (НИР)"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Размер шрифта, пт: соответствует требованию (14) в 10 из 10 блоков.",
+              "suggestion": null,
+              "expected": 14.0,
+              "actual": "14"
+            },
+            {
+              "requirement_id": "cmp.line_spacing.1.5",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Межстрочный интервал: соответствует требованию (1.5) в 1 из 1 блоков.",
+              "suggestion": null,
+              "expected": 1.5,
+              "actual": "1.5"
+            },
+            {
+              "requirement_id": "cmp.first_line_indent.12.5",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Абзацный отступ, мм: соответствует требованию (12.5) в 1 из 1 блоков.",
+              "suggestion": null,
+              "expected": 12.5,
+              "actual": "12.5"
+            },
+            {
+              "requirement_id": "cmp.alignment.justify",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Выравнивание текста: соответствует требованию (justify) в 1 из 1 блоков.",
+              "suggestion": null,
+              "expected": "justify",
+              "actual": "justify"
+            },
+            {
+              "requirement_id": "cmp.margin_left.30",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": null
+                }
+              ],
+              "explanation": "Левое поле, мм: соответствует требованию (30) во всех секциях.",
+              "suggestion": null,
+              "expected": 30.0,
+              "actual": 30.0
+            },
+            {
+              "requirement_id": "cmp.margin_right.ge10",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": null
+                }
+              ],
+              "explanation": "Правое поле, мм: соответствует требованию (не менее 10) во всех секциях.",
+              "suggestion": null,
+              "expected": 10.0,
+              "actual": 14.99
+            },
+            {
+              "requirement_id": "cmp.margin_top.ge20",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": null
+                }
+              ],
+              "explanation": "Верхнее поле, мм: соответствует требованию (не менее 20) во всех секциях.",
+              "suggestion": null,
+              "expected": 20.0,
+              "actual": 20.0
+            },
+            {
+              "requirement_id": "cmp.margin_bottom.ge20",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": null
+                }
+              ],
+              "explanation": "Нижнее поле, мм: соответствует требованию (не менее 20) во всех секциях.",
+              "suggestion": null,
+              "expected": 20.0,
+              "actual": 20.0
+            },
+            {
+              "requirement_id": "cmp.table_caption",
+              "agent": "compliance",
+              "status": "not_applicable",
+              "evidence_refs": [],
+              "explanation": "В отчёте нет таблиц.",
+              "suggestion": null,
+              "expected": true,
+              "actual": null
+            },
+            {
+              "requirement_id": "cmp.figure_caption",
+              "agent": "compliance",
+              "status": "not_applicable",
+              "evidence_refs": [],
+              "explanation": "В отчёте нет рисунков.",
+              "suggestion": null,
+              "expected": true,
+              "actual": null
+            },
+            {
+              "requirement_id": "cmp.table_reference",
+              "agent": "compliance",
+              "status": "not_applicable",
+              "evidence_refs": [],
+              "explanation": "В отчёте нет таблиц.",
+              "suggestion": null,
+              "expected": true,
+              "actual": null
+            },
+            {
+              "requirement_id": "cmp.figure_reference",
+              "agent": "compliance",
+              "status": "not_applicable",
+              "evidence_refs": [],
+              "explanation": "В отчёте нет рисунков.",
+              "suggestion": null,
+              "expected": true,
+              "actual": null
+            }
+          ],
+          "trace": [
+            {
+              "tool_name": "check_document_structure",
+              "duration_s": 0.00024270001449622214,
+              "status": "ok",
+              "detail": "правил=3"
+            },
+            {
+              "tool_name": "check_formatting",
+              "duration_s": 0.0001984999980777502,
+              "status": "ok",
+              "detail": "правил=9"
+            },
+            {
+              "tool_name": "check_document_elements",
+              "duration_s": 4.169999738223851e-05,
+              "status": "ok",
+              "detail": "правил=4"
+            }
+          ],
+          "duration_s": 0.0009548999951221049,
+          "stop_reason": "completed"
+        },
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p5",
+                "quote": "Качество модели оценено по метрике F1: 0,87."
+              }
+            ],
+            "explanation": "В блоке b5 указано, что качество модели оценено по метрике F1: 0,87, что подтверждает выполнение требования.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "content-002",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p6",
+                "quote": "Измерено время выполнения алгоритма: 1,2 секунды."
+              }
+            ],
+            "explanation": "В блоке b6 указано измеренное время выполнения алгоритма: 1,2 секунды, что явно подтверждает выполнение требования.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.required_section.введение",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              }
+            ],
+            "explanation": "Раздел «введение» найден: «Введение».",
+            "suggestion": null,
+            "expected": "раздел «введение»",
+            "actual": "найден (p2)"
+          },
+          {
+            "requirement_id": "cmp.required_section.заключение",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p7",
+                "quote": "Заключение"
+              }
+            ],
+            "explanation": "Раздел «заключение» найден: «Заключение».",
+            "suggestion": null,
+            "expected": "раздел «заключение»",
+            "actual": "найден (p7)"
+          },
+          {
+            "requirement_id": "cmp.required_section.список_использованных_источников",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p9",
+                "quote": "Список использованных источников"
+              }
+            ],
+            "explanation": "Раздел «список использованных источников» найден: «Список использованных источников».",
+            "suggestion": null,
+            "expected": "раздел «список использованных источников»",
+            "actual": "найден (p9)"
+          },
+          {
+            "requirement_id": "cmp.font_name.times_new_roman",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": "Отчёт по научно-исследовательской работе (НИР)"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Шрифт: соответствует требованию (Times New Roman) в 10 из 10 блоков.",
+            "suggestion": null,
+            "expected": "Times New Roman",
+            "actual": "Times New Roman"
+          },
+          {
+            "requirement_id": "cmp.font_size.14",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": "Отчёт по научно-исследовательской работе (НИР)"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Размер шрифта, пт: соответствует требованию (14) в 10 из 10 блоков.",
+            "suggestion": null,
+            "expected": 14.0,
+            "actual": "14"
+          },
+          {
+            "requirement_id": "cmp.line_spacing.1.5",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Межстрочный интервал: соответствует требованию (1.5) в 1 из 1 блоков.",
+            "suggestion": null,
+            "expected": 1.5,
+            "actual": "1.5"
+          },
+          {
+            "requirement_id": "cmp.first_line_indent.12.5",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Абзацный отступ, мм: соответствует требованию (12.5) в 1 из 1 блоков.",
+            "suggestion": null,
+            "expected": 12.5,
+            "actual": "12.5"
+          },
+          {
+            "requirement_id": "cmp.alignment.justify",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Выравнивание текста: соответствует требованию (justify) в 1 из 1 блоков.",
+            "suggestion": null,
+            "expected": "justify",
+            "actual": "justify"
+          },
+          {
+            "requirement_id": "cmp.margin_left.30",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": null
+              }
+            ],
+            "explanation": "Левое поле, мм: соответствует требованию (30) во всех секциях.",
+            "suggestion": null,
+            "expected": 30.0,
+            "actual": 30.0
+          },
+          {
+            "requirement_id": "cmp.margin_right.ge10",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": null
+              }
+            ],
+            "explanation": "Правое поле, мм: соответствует требованию (не менее 10) во всех секциях.",
+            "suggestion": null,
+            "expected": 10.0,
+            "actual": 14.99
+          },
+          {
+            "requirement_id": "cmp.margin_top.ge20",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": null
+              }
+            ],
+            "explanation": "Верхнее поле, мм: соответствует требованию (не менее 20) во всех секциях.",
+            "suggestion": null,
+            "expected": 20.0,
+            "actual": 20.0
+          },
+          {
+            "requirement_id": "cmp.margin_bottom.ge20",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": null
+              }
+            ],
+            "explanation": "Нижнее поле, мм: соответствует требованию (не менее 20) во всех секциях.",
+            "suggestion": null,
+            "expected": 20.0,
+            "actual": 20.0
+          },
+          {
+            "requirement_id": "cmp.table_caption",
+            "agent": "compliance",
+            "status": "not_applicable",
+            "evidence_refs": [],
+            "explanation": "В отчёте нет таблиц.",
+            "suggestion": null,
+            "expected": true,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.figure_caption",
+            "agent": "compliance",
+            "status": "not_applicable",
+            "evidence_refs": [],
+            "explanation": "В отчёте нет рисунков.",
+            "suggestion": null,
+            "expected": true,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.table_reference",
+            "agent": "compliance",
+            "status": "not_applicable",
+            "evidence_refs": [],
+            "explanation": "В отчёте нет таблиц.",
+            "suggestion": null,
+            "expected": true,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.figure_reference",
+            "agent": "compliance",
+            "status": "not_applicable",
+            "evidence_refs": [],
+            "explanation": "В отчёте нет рисунков.",
+            "suggestion": null,
+            "expected": true,
+            "actual": null
+          }
+        ],
+        "duration_s": 0.6903878999873996
+      },
+      {
+        "status": "partial",
+        "content": {
+          "agent": "content",
+          "status": "partial",
+          "requirements": [
+            {
+              "requirement_id": "content-001",
+              "text": "Оценить качество модели по метрике F1.",
+              "category": "content",
+              "source_ref": {
+                "doc_id": "assignment",
+                "block_id": "l1",
+                "quote": "Оценить качество модели по метрике F1."
+              },
+              "applicable": null
+            },
+            {
+              "requirement_id": "content-002",
+              "text": "Измерить время выполнения алгоритма.",
+              "category": "content",
+              "source_ref": {
+                "doc_id": "assignment",
+                "block_id": "l2",
+                "quote": "Измерить время выполнения алгоритма."
+              },
+              "applicable": null
+            }
+          ],
+          "findings": [
+            {
+              "requirement_id": "content-001",
+              "agent": "content",
+              "status": "unknown",
+              "evidence_refs": [],
+              "explanation": "В отчёте нет упоминания метрики F1 и нет данных, позволяющих подтвердить её вычисление.",
+              "suggestion": "Добавить расчёт и вывод значения метрики F1.",
+              "expected": null,
+              "actual": null
+            },
+            {
+              "requirement_id": "content-002",
+              "agent": "content",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p6",
+                  "quote": "Измерено время выполнения алгоритма: 1,2 секунды."
+                }
+              ],
+              "explanation": "В разделе основной части указано: «Измерено время выполнения алгоритма: 1,2 секунды», что подтверждает выполнение требования.",
+              "suggestion": null,
+              "expected": null,
+              "actual": null
+            }
+          ],
+          "trace": [
+            {
+              "tool_name": "single_shot",
+              "duration_s": 0.8541836999938823,
+              "status": "ok",
+              "detail": ""
+            }
+          ],
+          "duration_s": 0.8541828000161331,
+          "stop_reason": null
+        },
+        "compliance": {
+          "agent": "compliance",
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "cmp.font_name.times_new_roman",
+              "text": "Шрифт: Times New Roman",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-1",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.font_size.14",
+              "text": "Размер шрифта, пт: 14",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-2",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.line_spacing.1.5",
+              "text": "Межстрочный интервал: 1.5",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-3",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.first_line_indent.12.5",
+              "text": "Абзацный отступ, мм: 12.5",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-4",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.alignment.justify",
+              "text": "Выравнивание текста: по ширине",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-5",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.margin_left.30",
+              "text": "Левое поле, мм: 30",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-6",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.margin_right.ge10",
+              "text": "Правое поле, мм: не менее 10",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-7",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.margin_top.ge20",
+              "text": "Верхнее поле, мм: не менее 20",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-8",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.margin_bottom.ge20",
+              "text": "Нижнее поле, мм: не менее 20",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-9",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.required_section.введение",
+              "text": "Раздел «введение» обязателен",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-10",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.required_section.заключение",
+              "text": "Раздел «заключение» обязателен",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-11",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.required_section.список_использованных_источников",
+              "text": "Раздел «список использованных источников» обязателен",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-12",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.table_caption",
+              "text": "Подписи к таблицам",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-13",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.figure_caption",
+              "text": "Подписи к рисункам",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-14",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.table_reference",
+              "text": "Ссылки на таблицы в тексте",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-15",
+                "quote": null
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.figure_reference",
+              "text": "Ссылки на рисунки в тексте",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "builtin_profile",
+                "block_id": "rule-16",
+                "quote": null
+              },
+              "applicable": true
+            }
+          ],
+          "findings": [
+            {
+              "requirement_id": "cmp.required_section.введение",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                }
+              ],
+              "explanation": "Раздел «введение» найден: «Введение».",
+              "suggestion": null,
+              "expected": "раздел «введение»",
+              "actual": "найден (p2)"
+            },
+            {
+              "requirement_id": "cmp.required_section.заключение",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p7",
+                  "quote": "Заключение"
+                }
+              ],
+              "explanation": "Раздел «заключение» найден: «Заключение».",
+              "suggestion": null,
+              "expected": "раздел «заключение»",
+              "actual": "найден (p7)"
+            },
+            {
+              "requirement_id": "cmp.required_section.список_использованных_источников",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p9",
+                  "quote": "Список использованных источников"
+                }
+              ],
+              "explanation": "Раздел «список использованных источников» найден: «Список использованных источников».",
+              "suggestion": null,
+              "expected": "раздел «список использованных источников»",
+              "actual": "найден (p9)"
+            },
+            {
+              "requirement_id": "cmp.font_name.times_new_roman",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": "Отчёт по научно-исследовательской работе (НИР)"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Шрифт: соответствует требованию (Times New Roman) в 10 из 10 блоков.",
+              "suggestion": null,
+              "expected": "Times New Roman",
+              "actual": "Times New Roman"
+            },
+            {
+              "requirement_id": "cmp.font_size.14",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": "Отчёт по научно-исследовательской работе (НИР)"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Размер шрифта, пт: соответствует требованию (14) в 10 из 10 блоков.",
+              "suggestion": null,
+              "expected": 14.0,
+              "actual": "14"
+            },
+            {
+              "requirement_id": "cmp.line_spacing.1.5",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Межстрочный интервал: соответствует требованию (1.5) в 1 из 1 блоков.",
+              "suggestion": null,
+              "expected": 1.5,
+              "actual": "1.5"
+            },
+            {
+              "requirement_id": "cmp.first_line_indent.12.5",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Абзацный отступ, мм: соответствует требованию (12.5) в 1 из 1 блоков.",
+              "suggestion": null,
+              "expected": 12.5,
+              "actual": "12.5"
+            },
+            {
+              "requirement_id": "cmp.alignment.justify",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Выравнивание текста: соответствует требованию (justify) в 1 из 1 блоков.",
+              "suggestion": null,
+              "expected": "justify",
+              "actual": "justify"
+            },
+            {
+              "requirement_id": "cmp.margin_left.30",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": null
+                }
+              ],
+              "explanation": "Левое поле, мм: соответствует требованию (30) во всех секциях.",
+              "suggestion": null,
+              "expected": 30.0,
+              "actual": 30.0
+            },
+            {
+              "requirement_id": "cmp.margin_right.ge10",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": null
+                }
+              ],
+              "explanation": "Правое поле, мм: соответствует требованию (не менее 10) во всех секциях.",
+              "suggestion": null,
+              "expected": 10.0,
+              "actual": 14.99
+            },
+            {
+              "requirement_id": "cmp.margin_top.ge20",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": null
+                }
+              ],
+              "explanation": "Верхнее поле, мм: соответствует требованию (не менее 20) во всех секциях.",
+              "suggestion": null,
+              "expected": 20.0,
+              "actual": 20.0
+            },
+            {
+              "requirement_id": "cmp.margin_bottom.ge20",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": null
+                }
+              ],
+              "explanation": "Нижнее поле, мм: соответствует требованию (не менее 20) во всех секциях.",
+              "suggestion": null,
+              "expected": 20.0,
+              "actual": 20.0
+            },
+            {
+              "requirement_id": "cmp.table_caption",
+              "agent": "compliance",
+              "status": "not_applicable",
+              "evidence_refs": [],
+              "explanation": "В отчёте нет таблиц.",
+              "suggestion": null,
+              "expected": true,
+              "actual": null
+            },
+            {
+              "requirement_id": "cmp.figure_caption",
+              "agent": "compliance",
+              "status": "not_applicable",
+              "evidence_refs": [],
+              "explanation": "В отчёте нет рисунков.",
+              "suggestion": null,
+              "expected": true,
+              "actual": null
+            },
+            {
+              "requirement_id": "cmp.table_reference",
+              "agent": "compliance",
+              "status": "not_applicable",
+              "evidence_refs": [],
+              "explanation": "В отчёте нет таблиц.",
+              "suggestion": null,
+              "expected": true,
+              "actual": null
+            },
+            {
+              "requirement_id": "cmp.figure_reference",
+              "agent": "compliance",
+              "status": "not_applicable",
+              "evidence_refs": [],
+              "explanation": "В отчёте нет рисунков.",
+              "suggestion": null,
+              "expected": true,
+              "actual": null
+            }
+          ],
+          "trace": [
+            {
+              "tool_name": "check_document_structure",
+              "duration_s": 0.00017699997988529503,
+              "status": "ok",
+              "detail": "правил=3"
+            },
+            {
+              "tool_name": "check_formatting",
+              "duration_s": 0.0003828000044450164,
+              "status": "ok",
+              "detail": "правил=9"
+            },
+            {
+              "tool_name": "check_document_elements",
+              "duration_s": 2.680000034160912e-05,
+              "status": "ok",
+              "detail": "правил=4"
+            }
+          ],
+          "duration_s": 0.0009129000245593488,
+          "stop_reason": "completed"
+        },
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "unknown",
+            "evidence_refs": [],
+            "explanation": "В отчёте нет упоминания метрики F1 и нет данных, позволяющих подтвердить её вычисление.",
+            "suggestion": "Добавить расчёт и вывод значения метрики F1.",
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "content-002",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p6",
+                "quote": "Измерено время выполнения алгоритма: 1,2 секунды."
+              }
+            ],
+            "explanation": "В разделе основной части указано: «Измерено время выполнения алгоритма: 1,2 секунды», что подтверждает выполнение требования.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.required_section.введение",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              }
+            ],
+            "explanation": "Раздел «введение» найден: «Введение».",
+            "suggestion": null,
+            "expected": "раздел «введение»",
+            "actual": "найден (p2)"
+          },
+          {
+            "requirement_id": "cmp.required_section.заключение",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p7",
+                "quote": "Заключение"
+              }
+            ],
+            "explanation": "Раздел «заключение» найден: «Заключение».",
+            "suggestion": null,
+            "expected": "раздел «заключение»",
+            "actual": "найден (p7)"
+          },
+          {
+            "requirement_id": "cmp.required_section.список_использованных_источников",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p9",
+                "quote": "Список использованных источников"
+              }
+            ],
+            "explanation": "Раздел «список использованных источников» найден: «Список использованных источников».",
+            "suggestion": null,
+            "expected": "раздел «список использованных источников»",
+            "actual": "найден (p9)"
+          },
+          {
+            "requirement_id": "cmp.font_name.times_new_roman",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": "Отчёт по научно-исследовательской работе (НИР)"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Шрифт: соответствует требованию (Times New Roman) в 10 из 10 блоков.",
+            "suggestion": null,
+            "expected": "Times New Roman",
+            "actual": "Times New Roman"
+          },
+          {
+            "requirement_id": "cmp.font_size.14",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": "Отчёт по научно-исследовательской работе (НИР)"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Размер шрифта, пт: соответствует требованию (14) в 10 из 10 блоков.",
+            "suggestion": null,
+            "expected": 14.0,
+            "actual": "14"
+          },
+          {
+            "requirement_id": "cmp.line_spacing.1.5",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Межстрочный интервал: соответствует требованию (1.5) в 1 из 1 блоков.",
+            "suggestion": null,
+            "expected": 1.5,
+            "actual": "1.5"
+          },
+          {
+            "requirement_id": "cmp.first_line_indent.12.5",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Абзацный отступ, мм: соответствует требованию (12.5) в 1 из 1 блоков.",
+            "suggestion": null,
+            "expected": 12.5,
+            "actual": "12.5"
+          },
+          {
+            "requirement_id": "cmp.alignment.justify",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Выравнивание текста: соответствует требованию (justify) в 1 из 1 блоков.",
+            "suggestion": null,
+            "expected": "justify",
+            "actual": "justify"
+          },
+          {
+            "requirement_id": "cmp.margin_left.30",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": null
+              }
+            ],
+            "explanation": "Левое поле, мм: соответствует требованию (30) во всех секциях.",
+            "suggestion": null,
+            "expected": 30.0,
+            "actual": 30.0
+          },
+          {
+            "requirement_id": "cmp.margin_right.ge10",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": null
+              }
+            ],
+            "explanation": "Правое поле, мм: соответствует требованию (не менее 10) во всех секциях.",
+            "suggestion": null,
+            "expected": 10.0,
+            "actual": 14.99
+          },
+          {
+            "requirement_id": "cmp.margin_top.ge20",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": null
+              }
+            ],
+            "explanation": "Верхнее поле, мм: соответствует требованию (не менее 20) во всех секциях.",
+            "suggestion": null,
+            "expected": 20.0,
+            "actual": 20.0
+          },
+          {
+            "requirement_id": "cmp.margin_bottom.ge20",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": null
+              }
+            ],
+            "explanation": "Нижнее поле, мм: соответствует требованию (не менее 20) во всех секциях.",
+            "suggestion": null,
+            "expected": 20.0,
+            "actual": 20.0
+          },
+          {
+            "requirement_id": "cmp.table_caption",
+            "agent": "compliance",
+            "status": "not_applicable",
+            "evidence_refs": [],
+            "explanation": "В отчёте нет таблиц.",
+            "suggestion": null,
+            "expected": true,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.figure_caption",
+            "agent": "compliance",
+            "status": "not_applicable",
+            "evidence_refs": [],
+            "explanation": "В отчёте нет рисунков.",
+            "suggestion": null,
+            "expected": true,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.table_reference",
+            "agent": "compliance",
+            "status": "not_applicable",
+            "evidence_refs": [],
+            "explanation": "В отчёте нет таблиц.",
+            "suggestion": null,
+            "expected": true,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.figure_reference",
+            "agent": "compliance",
+            "status": "not_applicable",
+            "evidence_refs": [],
+            "explanation": "В отчёте нет рисунков.",
+            "suggestion": null,
+            "expected": true,
+            "actual": null
+          }
+        ],
+        "duration_s": 0.855133900011424
+      }
+    ],
+    "two_agents": [
+      {
+        "status": "completed",
+        "content": {
+          "agent": "content",
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "content-001",
+              "text": "Оценить качество модели по метрике F1.",
+              "category": "content",
+              "source_ref": {
+                "doc_id": "assignment",
+                "block_id": "l1",
+                "quote": "Оценить качество модели по метрике F1."
+              },
+              "applicable": null
+            },
+            {
+              "requirement_id": "content-002",
+              "text": "Измерить время выполнения алгоритма.",
+              "category": "content",
+              "source_ref": {
+                "doc_id": "assignment",
+                "block_id": "l2",
+                "quote": "Измерить время выполнения алгоритма."
+              },
+              "applicable": null
+            }
+          ],
+          "findings": [
+            {
+              "requirement_id": "content-001",
+              "agent": "content",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p5",
+                  "quote": "Качество модели оценено по метрике F1: 0,87."
+                }
+              ],
+              "explanation": "В разделе «Основная часть» явно указано, что качество модели оценено по метрике F1: 0,87, что подтверждает выполнение требования.",
+              "suggestion": null,
+              "expected": null,
+              "actual": null
+            },
+            {
+              "requirement_id": "content-002",
+              "agent": "content",
+              "status": "violated",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p6",
+                  "quote": "Время выполнения алгоритма не измерялось."
+                }
+              ],
+              "explanation": "В разделе «Основная часть» указано, что время выполнения алгоритма не измерялось, что противоречит требованию измерить время выполнения.",
+              "suggestion": null,
+              "expected": null,
+              "actual": null
+            }
+          ],
+          "trace": [
+            {
+              "tool_name": "extract_requirements",
+              "duration_s": 0.29981759999645874,
+              "status": "ok",
+              "detail": "Найдено: 2"
+            },
+            {
+              "tool_name": "search",
+              "duration_s": 0.0004791999817825854,
+              "status": "ok",
+              "detail": "content-001: ['b5', 'b3']"
+            },
+            {
+              "tool_name": "search",
+              "duration_s": 0.00020730000687763095,
+              "status": "ok",
+              "detail": "content-002: ['b6', 'b3']"
+            },
+            {
+              "tool_name": "choose_actions",
+              "duration_s": 0.5761869999987539,
+              "status": "ok",
+              "detail": "content-001:submit; content-002:submit"
+            },
+            {
+              "tool_name": "submit",
+              "duration_s": 0.00010900001507252455,
+              "status": "ok",
+              "detail": "content-001: satisfied"
+            },
+            {
+              "tool_name": "submit",
+              "duration_s": 4.349998198449612e-05,
+              "status": "ok",
+              "detail": "content-002: violated"
+            }
+          ],
+          "duration_s": 0.8950894000008702,
+          "stop_reason": "Проверка завершена."
+        },
+        "compliance": {
+          "agent": "compliance",
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "cmp.font_name.times_new_roman",
+              "text": "Шрифт: Times New Roman",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "guideline",
+                "block_id": "l1",
+                "quote": "Текст набирается шрифтом Times New Roman, размер 14 пт."
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.font_size.14",
+              "text": "Размер шрифта, пт: 14",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "guideline",
+                "block_id": "l1",
+                "quote": "Текст набирается шрифтом Times New Roman, размер 14 пт."
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.line_spacing.1.5",
+              "text": "Межстрочный интервал: 1.5",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "guideline",
+                "block_id": "l2",
+                "quote": "Межстрочный интервал — полуторный."
+              },
+              "applicable": true
+            }
+          ],
+          "findings": [
+            {
+              "requirement_id": "cmp.font_name.times_new_roman",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": "Отчёт по научно-исследовательской работе (НИР)"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Шрифт: соответствует требованию (Times New Roman) в 10 из 10 блоков.",
+              "suggestion": null,
+              "expected": "Times New Roman",
+              "actual": "Times New Roman"
+            },
+            {
+              "requirement_id": "cmp.font_size.14",
+              "agent": "compliance",
+              "status": "violated",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": "Отчёт по научно-исследовательской работе (НИР)"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p4",
+                  "quote": "Основная часть"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p5",
+                  "quote": "Качество модели оценено по метрике F1: 0,87."
+                }
+              ],
+              "explanation": "Размер шрифта, пт: требуется 14, фактически 12 — нарушение в 10 из 10 блоков (p1, p2, p3, p4, p5…).",
+              "suggestion": "Приведите параметр «Размер шрифта, пт» к значению 14.",
+              "expected": "14",
+              "actual": "12"
+            },
+            {
+              "requirement_id": "cmp.line_spacing.1.5",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Межстрочный интервал: соответствует требованию (1.5) в 1 из 1 блоков.",
+              "suggestion": null,
+              "expected": 1.5,
+              "actual": "1.5"
+            }
+          ],
+          "trace": [
+            {
+              "tool_name": "extract_regulatory_requirements",
+              "duration_s": 0.006503499986138195,
+              "status": "ok",
+              "detail": "режим=regex, правил=3, вызовов LLM=0"
+            },
+            {
+              "tool_name": "inspect_document_properties",
+              "duration_s": 0.00010079998173750937,
+              "status": "ok",
+              "detail": "формат=docx, блоков=10, заголовков=4, таблиц=0, рисунков=0"
+            },
+            {
+              "tool_name": "check_formatting",
+              "duration_s": 0.00023040000814944506,
+              "status": "ok",
+              "detail": "правил=3, статусы={'satisfied': 2, 'violated': 1}"
+            }
+          ],
+          "duration_s": 0.029101299995090812,
+          "stop_reason": "completed"
+        },
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p5",
+                "quote": "Качество модели оценено по метрике F1: 0,87."
+              }
+            ],
+            "explanation": "В разделе «Основная часть» явно указано, что качество модели оценено по метрике F1: 0,87, что подтверждает выполнение требования.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "content-002",
+            "agent": "content",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p6",
+                "quote": "Время выполнения алгоритма не измерялось."
+              }
+            ],
+            "explanation": "В разделе «Основная часть» указано, что время выполнения алгоритма не измерялось, что противоречит требованию измерить время выполнения.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.font_name.times_new_roman",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": "Отчёт по научно-исследовательской работе (НИР)"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Шрифт: соответствует требованию (Times New Roman) в 10 из 10 блоков.",
+            "suggestion": null,
+            "expected": "Times New Roman",
+            "actual": "Times New Roman"
+          },
+          {
+            "requirement_id": "cmp.font_size.14",
+            "agent": "compliance",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": "Отчёт по научно-исследовательской работе (НИР)"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p4",
+                "quote": "Основная часть"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p5",
+                "quote": "Качество модели оценено по метрике F1: 0,87."
+              }
+            ],
+            "explanation": "Размер шрифта, пт: требуется 14, фактически 12 — нарушение в 10 из 10 блоков (p1, p2, p3, p4, p5…).",
+            "suggestion": "Приведите параметр «Размер шрифта, пт» к значению 14.",
+            "expected": "14",
+            "actual": "12"
+          },
+          {
+            "requirement_id": "cmp.line_spacing.1.5",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Межстрочный интервал: соответствует требованию (1.5) в 1 из 1 блоков.",
+            "suggestion": null,
+            "expected": 1.5,
+            "actual": "1.5"
+          }
+        ],
+        "duration_s": 0.9522601999924518
+      },
+      {
+        "status": "partial",
+        "content": {
+          "agent": "content",
+          "status": "partial",
+          "requirements": [
+            {
+              "requirement_id": "content-001",
+              "text": "Оценить качество модели по метрике F1.",
+              "category": "content",
+              "source_ref": {
+                "doc_id": "assignment",
+                "block_id": "l1",
+                "quote": "Оценить качество модели по метрике F1."
+              },
+              "applicable": null
+            },
+            {
+              "requirement_id": "content-002",
+              "text": "Измерить время выполнения алгоритма.",
+              "category": "content",
+              "source_ref": {
+                "doc_id": "assignment",
+                "block_id": "l2",
+                "quote": "Измерить время выполнения алгоритма."
+              },
+              "applicable": null
+            }
+          ],
+          "findings": [
+            {
+              "requirement_id": "content-001",
+              "agent": "content",
+              "status": "unknown",
+              "evidence_refs": [],
+              "explanation": "Groq HTTP 400: {\"error\":{\"message\":\"Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"output_parse_failed\",\"failed_generation\":\"We need to output actions for each requirement. Already have search done. Need submit decisions.\\n\\nFor content-001: observation shows F1 0.87, so satisfied. refs b5. Provide why. suggestion empty.\\n\\nFor content-002: time 1.2 seconds, satisfied. refs b6.\\n\\n",
+              "suggestion": null,
+              "expected": null,
+              "actual": null
+            },
+            {
+              "requirement_id": "content-002",
+              "agent": "content",
+              "status": "unknown",
+              "evidence_refs": [],
+              "explanation": "Groq HTTP 400: {\"error\":{\"message\":\"Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"output_parse_failed\",\"failed_generation\":\"We need to output actions for each requirement. Already have search done. Need submit decisions.\\n\\nFor content-001: observation shows F1 0.87, so satisfied. refs b5. Provide why. suggestion empty.\\n\\nFor content-002: time 1.2 seconds, satisfied. refs b6.\\n\\n",
+              "suggestion": null,
+              "expected": null,
+              "actual": null
+            }
+          ],
+          "trace": [
+            {
+              "tool_name": "extract_requirements",
+              "duration_s": 0.34959470000467263,
+              "status": "ok",
+              "detail": "Найдено: 2"
+            },
+            {
+              "tool_name": "search",
+              "duration_s": 0.000510900019435212,
+              "status": "ok",
+              "detail": "content-001: ['b5', 'b3']"
+            },
+            {
+              "tool_name": "search",
+              "duration_s": 0.0002114999806508422,
+              "status": "ok",
+              "detail": "content-002: ['b6', 'b3']"
+            },
+            {
+              "tool_name": "choose_actions",
+              "duration_s": 0.6088516000017989,
+              "status": "error",
+              "detail": "Groq HTTP 400: {\"error\":{\"message\":\"Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"output_parse_failed\",\"failed_generation\":\"We need to output actions for each requirement. Already have search done. Need submit decisions.\\n\\nFor content-001: observation shows F1 0.87, so satisfied. refs b5. Provide why. suggestion empty.\\n\\nFor content-002: time 1.2 seconds, satisfied. refs b6.\\n\\n"
+            }
+          ],
+          "duration_s": 0.9755400000140071,
+          "stop_reason": "Groq HTTP 400: {\"error\":{\"message\":\"Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"output_parse_failed\",\"failed_generation\":\"We need to output actions for each requirement. Already have search done. Need submit decisions.\\n\\nFor content-001: observation shows F1 0.87, so satisfied. refs b5. Provide why. suggestion empty.\\n\\nFor content-002: time 1.2 seconds, satisfied. refs b6.\\n\\n"
+        },
+        "compliance": {
+          "agent": "compliance",
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "cmp.font_name.times_new_roman",
+              "text": "Шрифт: Times New Roman",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "guideline",
+                "block_id": "l1",
+                "quote": "Текст набирается шрифтом Times New Roman, размер 14 пт."
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.font_size.14",
+              "text": "Размер шрифта, пт: 14",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "guideline",
+                "block_id": "l1",
+                "quote": "Текст набирается шрифтом Times New Roman, размер 14 пт."
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.line_spacing.1.5",
+              "text": "Межстрочный интервал: 1.5",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "guideline",
+                "block_id": "l2",
+                "quote": "Межстрочный интервал — полуторный."
+              },
+              "applicable": true
+            }
+          ],
+          "findings": [
+            {
+              "requirement_id": "cmp.font_name.times_new_roman",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": "Отчёт по научно-исследовательской работе (НИР)"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Шрифт: соответствует требованию (Times New Roman) в 10 из 10 блоков.",
+              "suggestion": null,
+              "expected": "Times New Roman",
+              "actual": "Times New Roman"
+            },
+            {
+              "requirement_id": "cmp.font_size.14",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": "Отчёт по научно-исследовательской работе (НИР)"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Размер шрифта, пт: соответствует требованию (14) в 10 из 10 блоков.",
+              "suggestion": null,
+              "expected": 14.0,
+              "actual": "14"
+            },
+            {
+              "requirement_id": "cmp.line_spacing.1.5",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Межстрочный интервал: соответствует требованию (1.5) в 1 из 1 блоков.",
+              "suggestion": null,
+              "expected": 1.5,
+              "actual": "1.5"
+            }
+          ],
+          "trace": [
+            {
+              "tool_name": "extract_regulatory_requirements",
+              "duration_s": 0.00048290000995621085,
+              "status": "ok",
+              "detail": "режим=regex, правил=3, вызовов LLM=0"
+            },
+            {
+              "tool_name": "inspect_document_properties",
+              "duration_s": 0.00010050000855699182,
+              "status": "ok",
+              "detail": "формат=docx, блоков=10, заголовков=4, таблиц=0, рисунков=0"
+            },
+            {
+              "tool_name": "check_formatting",
+              "duration_s": 0.00044490001164376736,
+              "status": "ok",
+              "detail": "правил=3, статусы={'satisfied': 3}"
+            }
+          ],
+          "duration_s": 0.03033419998246245,
+          "stop_reason": "completed"
+        },
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "unknown",
+            "evidence_refs": [],
+            "explanation": "Groq HTTP 400: {\"error\":{\"message\":\"Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"output_parse_failed\",\"failed_generation\":\"We need to output actions for each requirement. Already have search done. Need submit decisions.\\n\\nFor content-001: observation shows F1 0.87, so satisfied. refs b5. Provide why. suggestion empty.\\n\\nFor content-002: time 1.2 seconds, satisfied. refs b6.\\n\\n",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "content-002",
+            "agent": "content",
+            "status": "unknown",
+            "evidence_refs": [],
+            "explanation": "Groq HTTP 400: {\"error\":{\"message\":\"Parsing failed. The model generated output that could not be parsed. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"output_parse_failed\",\"failed_generation\":\"We need to output actions for each requirement. Already have search done. Need submit decisions.\\n\\nFor content-001: observation shows F1 0.87, so satisfied. refs b5. Provide why. suggestion empty.\\n\\nFor content-002: time 1.2 seconds, satisfied. refs b6.\\n\\n",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.font_name.times_new_roman",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": "Отчёт по научно-исследовательской работе (НИР)"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Шрифт: соответствует требованию (Times New Roman) в 10 из 10 блоков.",
+            "suggestion": null,
+            "expected": "Times New Roman",
+            "actual": "Times New Roman"
+          },
+          {
+            "requirement_id": "cmp.font_size.14",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": "Отчёт по научно-исследовательской работе (НИР)"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Размер шрифта, пт: соответствует требованию (14) в 10 из 10 блоков.",
+            "suggestion": null,
+            "expected": 14.0,
+            "actual": "14"
+          },
+          {
+            "requirement_id": "cmp.line_spacing.1.5",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Межстрочный интервал: соответствует требованию (1.5) в 1 из 1 блоков.",
+            "suggestion": null,
+            "expected": 1.5,
+            "actual": "1.5"
+          }
+        ],
+        "duration_s": 1.0109621999727096
+      },
+      {
+        "status": "partial",
+        "content": {
+          "agent": "content",
+          "status": "partial",
+          "requirements": [
+            {
+              "requirement_id": "content-001",
+              "text": "Оценить качество модели по метрике F1.",
+              "category": "content",
+              "source_ref": {
+                "doc_id": "assignment",
+                "block_id": "l1",
+                "quote": "Оценить качество модели по метрике F1."
+              },
+              "applicable": null
+            },
+            {
+              "requirement_id": "content-002",
+              "text": "Измерить время выполнения алгоритма.",
+              "category": "content",
+              "source_ref": {
+                "doc_id": "assignment",
+                "block_id": "l2",
+                "quote": "Измерить время выполнения алгоритма."
+              },
+              "applicable": null
+            }
+          ],
+          "findings": [
+            {
+              "requirement_id": "content-001",
+              "agent": "content",
+              "status": "unknown",
+              "evidence_refs": [],
+              "explanation": "В наблюдениях нет упоминания метрики F1 или её значения, поэтому нельзя подтвердить выполнение требования.",
+              "suggestion": "Добавьте в основной части отчёта конкретный результат измерения F1.",
+              "expected": null,
+              "actual": null
+            },
+            {
+              "requirement_id": "content-002",
+              "agent": "content",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p6",
+                  "quote": "Измерено время выполнения алгоритма: 1,2 секунды."
+                }
+              ],
+              "explanation": "В основной части указано измеренное время выполнения алгоритма: 1,2 секунды, что подтверждает выполнение требования.",
+              "suggestion": null,
+              "expected": null,
+              "actual": null
+            }
+          ],
+          "trace": [
+            {
+              "tool_name": "extract_requirements",
+              "duration_s": 0.3544409000023734,
+              "status": "ok",
+              "detail": "Найдено: 2"
+            },
+            {
+              "tool_name": "search",
+              "duration_s": 0.0002747999969869852,
+              "status": "ok",
+              "detail": "content-001: ['b5', 'b3']"
+            },
+            {
+              "tool_name": "search",
+              "duration_s": 0.00018000000272877514,
+              "status": "ok",
+              "detail": "content-002: ['b6', 'b3']"
+            },
+            {
+              "tool_name": "choose_actions",
+              "duration_s": 0.922694999986561,
+              "status": "ok",
+              "detail": "content-001:submit; content-002:submit"
+            },
+            {
+              "tool_name": "submit",
+              "duration_s": 7.259999983943999e-05,
+              "status": "ok",
+              "detail": "content-001: unknown"
+            },
+            {
+              "tool_name": "submit",
+              "duration_s": 3.999998443759978e-05,
+              "status": "ok",
+              "detail": "content-002: satisfied"
+            }
+          ],
+          "duration_s": 1.291370500024641,
+          "stop_reason": "Не все требования удалось подтвердить."
+        },
+        "compliance": {
+          "agent": "compliance",
+          "status": "completed",
+          "requirements": [
+            {
+              "requirement_id": "cmp.font_name.times_new_roman",
+              "text": "Шрифт: Times New Roman",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "guideline",
+                "block_id": "l1",
+                "quote": "Текст набирается шрифтом Times New Roman, размер 12 пт."
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.font_size.12",
+              "text": "Размер шрифта, пт: 12",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "guideline",
+                "block_id": "l1",
+                "quote": "Текст набирается шрифтом Times New Roman, размер 12 пт."
+              },
+              "applicable": true
+            },
+            {
+              "requirement_id": "cmp.line_spacing.1.5",
+              "text": "Межстрочный интервал: 1.5",
+              "category": "compliance",
+              "source_ref": {
+                "doc_id": "guideline",
+                "block_id": "l2",
+                "quote": "Межстрочный интервал — полуторный."
+              },
+              "applicable": true
+            }
+          ],
+          "findings": [
+            {
+              "requirement_id": "cmp.font_name.times_new_roman",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": "Отчёт по научно-исследовательской работе (НИР)"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Шрифт: соответствует требованию (Times New Roman) в 10 из 10 блоков.",
+              "suggestion": null,
+              "expected": "Times New Roman",
+              "actual": "Times New Roman"
+            },
+            {
+              "requirement_id": "cmp.font_size.12",
+              "agent": "compliance",
+              "status": "violated",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p1",
+                  "quote": "Отчёт по научно-исследовательской работе (НИР)"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p2",
+                  "quote": "Введение"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p4",
+                  "quote": "Основная часть"
+                },
+                {
+                  "doc_id": "report",
+                  "block_id": "p5",
+                  "quote": "В работе исследовалось качество модели."
+                }
+              ],
+              "explanation": "Размер шрифта, пт: требуется 12, фактически 14 — нарушение в 10 из 10 блоков (p1, p2, p3, p4, p5…).",
+              "suggestion": "Приведите параметр «Размер шрифта, пт» к значению 12.",
+              "expected": "12",
+              "actual": "14"
+            },
+            {
+              "requirement_id": "cmp.line_spacing.1.5",
+              "agent": "compliance",
+              "status": "satisfied",
+              "evidence_refs": [
+                {
+                  "doc_id": "report",
+                  "block_id": "p3",
+                  "quote": "Цель работы — исследование качества алгоритма классификации."
+                }
+              ],
+              "explanation": "Межстрочный интервал: соответствует требованию (1.5) в 1 из 1 блоков.",
+              "suggestion": null,
+              "expected": 1.5,
+              "actual": "1.5"
+            }
+          ],
+          "trace": [
+            {
+              "tool_name": "extract_regulatory_requirements",
+              "duration_s": 0.0010226999875158072,
+              "status": "ok",
+              "detail": "режим=regex, правил=3, вызовов LLM=0"
+            },
+            {
+              "tool_name": "inspect_document_properties",
+              "duration_s": 0.0002521999995224178,
+              "status": "ok",
+              "detail": "формат=docx, блоков=10, заголовков=4, таблиц=0, рисунков=0"
+            },
+            {
+              "tool_name": "check_formatting",
+              "duration_s": 0.00016820000018924475,
+              "status": "ok",
+              "detail": "правил=3, статусы={'satisfied': 2, 'violated': 1}"
+            }
+          ],
+          "duration_s": 0.03324979997705668,
+          "stop_reason": "completed"
+        },
+        "findings": [
+          {
+            "requirement_id": "content-001",
+            "agent": "content",
+            "status": "unknown",
+            "evidence_refs": [],
+            "explanation": "В наблюдениях нет упоминания метрики F1 или её значения, поэтому нельзя подтвердить выполнение требования.",
+            "suggestion": "Добавьте в основной части отчёта конкретный результат измерения F1.",
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "content-002",
+            "agent": "content",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p6",
+                "quote": "Измерено время выполнения алгоритма: 1,2 секунды."
+              }
+            ],
+            "explanation": "В основной части указано измеренное время выполнения алгоритма: 1,2 секунды, что подтверждает выполнение требования.",
+            "suggestion": null,
+            "expected": null,
+            "actual": null
+          },
+          {
+            "requirement_id": "cmp.font_name.times_new_roman",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": "Отчёт по научно-исследовательской работе (НИР)"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Шрифт: соответствует требованию (Times New Roman) в 10 из 10 блоков.",
+            "suggestion": null,
+            "expected": "Times New Roman",
+            "actual": "Times New Roman"
+          },
+          {
+            "requirement_id": "cmp.font_size.12",
+            "agent": "compliance",
+            "status": "violated",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p1",
+                "quote": "Отчёт по научно-исследовательской работе (НИР)"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p2",
+                "quote": "Введение"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p4",
+                "quote": "Основная часть"
+              },
+              {
+                "doc_id": "report",
+                "block_id": "p5",
+                "quote": "В работе исследовалось качество модели."
+              }
+            ],
+            "explanation": "Размер шрифта, пт: требуется 12, фактически 14 — нарушение в 10 из 10 блоков (p1, p2, p3, p4, p5…).",
+            "suggestion": "Приведите параметр «Размер шрифта, пт» к значению 12.",
+            "expected": "12",
+            "actual": "14"
+          },
+          {
+            "requirement_id": "cmp.line_spacing.1.5",
+            "agent": "compliance",
+            "status": "satisfied",
+            "evidence_refs": [
+              {
+                "doc_id": "report",
+                "block_id": "p3",
+                "quote": "Цель работы — исследование качества алгоритма классификации."
+              }
+            ],
+            "explanation": "Межстрочный интервал: соответствует требованию (1.5) в 1 из 1 блоков.",
+            "suggestion": null,
+            "expected": 1.5,
+            "actual": "1.5"
+          }
+        ],
+        "duration_s": 1.3281988000089768
+      }
+    ]
+  }
+}

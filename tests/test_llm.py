@@ -85,6 +85,34 @@ class LLMClientTests(unittest.TestCase):
         self.assertEqual(model.request_count, 2)
         wait.assert_called_once_with(3.0)
 
+    def test_retry_output_parse_failed(self):
+        requests = []
+        def handler(request):
+            requests.append(json.loads(request.content))
+            if len(requests) == 1:
+                return httpx.Response(400, json={"error": {
+                    "code": "output_parse_failed", "failed_generation": "not JSON"}})
+            return httpx.Response(200, json=completion())
+        model = self.model_with_transport(handler)
+        self.assertEqual(model.generate("system", "user", Extraction).tasks, [])
+        self.assertEqual(model.request_count, 2)
+        self.assertIn("только валидный JSON", requests[1]["messages"][0]["content"])
+
+    def test_parse_failure_after_retries_is_sanitized(self):
+        model = self.model_with_transport(lambda request: httpx.Response(
+            400, json={"error": {"code": "output_parse_failed", "failed_generation": "PRIVATE TEXT"}}))
+        with self.assertRaisesRegex(RuntimeError, "output_parse_failed") as cm:
+            model.generate("system", "user", Extraction)
+        self.assertEqual(model.request_count, model.max_retries + 1)
+        self.assertNotIn("PRIVATE TEXT", str(cm.exception))
+
+    def test_other_bad_request_is_not_retried(self):
+        model = self.model_with_transport(lambda request: httpx.Response(
+            400, json={"error": {"code": "invalid_request_error"}}))
+        with self.assertRaisesRegex(RuntimeError, "400"):
+            model.generate("system", "user", Extraction)
+        self.assertEqual(model.request_count, 1)
+
     @patch("agents.content_agent.llm.sleep")
     def test_large_retry_after_fails_without_wait(self, wait):
         model = self.model_with_transport(lambda request: httpx.Response(

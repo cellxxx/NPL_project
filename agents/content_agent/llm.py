@@ -44,6 +44,23 @@ class OllamaModel:
             },
             "keep_alive": "10m",
         }
+        return schema.model_validate_json(self._complete(payload))
+
+    def complete_json(self, system: str, user: str) -> object:
+        payload = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": wrapped_json_instruction(system)},
+                {"role": "user", "content": user},
+            ],
+            "stream": False,
+            "format": "json",
+            "options": {"temperature": 0, "num_ctx": self.num_ctx, "num_predict": 4096},
+            "keep_alive": "10m",
+        }
+        return unwrap_json(self._complete(payload))
+
+    def _complete(self, payload: dict) -> str:
         request = Request(self.url + "/api/chat",
                           data=json.dumps(payload).encode(),
                           headers={"Content-Type": "application/json"})
@@ -60,7 +77,7 @@ class OllamaModel:
             ) from exc
         if result.get("done_reason") == "length":
             raise ValueError("LLM output reached token limit; increase max_tokens")
-        return schema.model_validate_json(result["message"]["content"])
+        return result["message"]["content"]
 
 
 def strict_schema(schema: type[BaseModel]) -> dict:
@@ -130,6 +147,23 @@ class GroqModel:
                 },
             },
         }
+        return schema.model_validate_json(self._complete(payload))
+
+    def complete_json(self, system: str, user: str) -> object:
+        payload = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": wrapped_json_instruction(system)},
+                {"role": "user", "content": user},
+            ],
+            "stream": False,
+            "temperature": 0,
+            "max_completion_tokens": 4096,
+            "response_format": {"type": "json_object"},
+        }
+        return unwrap_json(self._complete(payload))
+
+    def _complete(self, payload: dict) -> str:
         if self.model.startswith("openai/gpt-oss-"):
             payload["reasoning_effort"] = self.reasoning_effort
             payload["include_reasoning"] = False
@@ -142,6 +176,22 @@ class GroqModel:
                 code = exc.status_code
                 if code == 429:
                     self.rate_limit_hits += 1
+                if code == 400:
+                    try:
+                        error = exc.response.json().get("error", {})
+                    except (ValueError, AttributeError):
+                        error = {}
+                    if isinstance(error, dict) and error.get("code") == "output_parse_failed":
+                        if attempt < self.max_retries:
+                            instruction = ("\nВерни только валидный JSON, соответствующий запрошенной "
+                                           "схеме. Не добавляй рассуждения, Markdown или текст вне JSON.")
+                            system_message = payload["messages"][0]
+                            if not system_message["content"].endswith(instruction):
+                                system_message["content"] += instruction
+                            continue
+                        # Failed generations can contain excerpts of the student's document.
+                        raise RuntimeError("Groq HTTP 400: output_parse_failed — "
+                                           "не удалось получить валидный JSON после повторных запросов.") from None
                 detail = exc.response.text.replace(self.api_key, "[REDACTED]")[:500]
                 if code in (429, 500, 502, 503, 504) and attempt < self.max_retries:
                     try:
@@ -168,7 +218,23 @@ class GroqModel:
         content = choice.message.content
         if not content:
             raise ValueError("Groq вернул пустой ответ.")
-        return schema.model_validate_json(content)
+        return content
+
+
+def wrapped_json_instruction(system: str) -> str:
+    return system + ('\nТехнический формат ответа: оберни запрошенный JSON (массив или объект) '
+                     'в JSON-объект с единственным ключом "result". '
+                     'Не добавляй других ключей во внешний объект.')
+
+
+def unwrap_json(content: str) -> object:
+    parsed = json.loads(content)
+    if not isinstance(parsed, dict) or set(parsed) != {"result"}:
+        raise ValueError("Ожидался JSON-объект с ключом result.")
+    result = parsed["result"]
+    if not isinstance(result, (dict, list)):
+        raise ValueError("Ожидался JSON-массив или JSON-объект внутри result.")
+    return result
 
 
 def get_model() -> JsonModel:

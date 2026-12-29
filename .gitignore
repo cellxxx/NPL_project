@@ -26,3 +26,14 @@ results/*
 # Local LLM weights
 models/
 *.gguf
+
+# ComplianceAgent local credentials and generated dataset
+API.json
+evaluation/compliance/dataset/*.docx
+!results/content_benchmark.json
+!results/content_validation.json
+evaluation/compliance/dataset/
+!results/compliance_regex/
+!results/compliance_regex/*.csv
+!results/compliance_regex/*.json
+!results/compliance_regex/*.jsonl
